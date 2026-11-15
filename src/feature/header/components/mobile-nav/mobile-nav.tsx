@@ -24,14 +24,15 @@ export const MobileNav = (props: MobileNavProps) => {
   };
 
   return (
-    <nav className="fixed inset-0 z-40 flex animate-menu-in flex-col items-center justify-center gap-6 bg-app/95 backdrop-blur-2xl md:hidden">
+    <nav className="fixed inset-x-0 top-16 bottom-0 z-40 flex animate-menu-in flex-col items-stretch gap-1 bg-app px-6 pt-6 md:hidden">
       <NavItemList
         navItems={navItems}
         isMobile
         activeSection={activeSection}
         onClick={handleClick}
       />
-      <div className="mt-4">
+      <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-sm text-muted-foreground">
+        Theme
         <ThemeToggle />
       </div>
     </nav>

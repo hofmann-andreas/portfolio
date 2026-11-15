@@ -6,14 +6,12 @@ import { Link } from "@/components/link/link";
 export function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto max-w-7xl px-6 py-10">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <span className="font-display text-lg font-semibold tracking-tight text-foreground">
-              Andreas Hofmann
-            </span>
-            <p className="mt-0.5 font-display text-sm text-muted-foreground">
-              Frontend Developer · Bern, Switzerland
+            <p className="text-[15px] font-medium text-foreground">Andreas Hofmann</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Software developer · Bern, Switzerland
             </p>
           </div>
 
@@ -36,18 +34,18 @@ export function Footer() {
                 href={href}
                 shouldOpenInNewWindow={!href.startsWith("mailto")}
                 aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-faint transition-colors duration-150 hover:bg-raised hover:text-foreground"
               >
-                <Icon icon={icon} size={18} />
+                <Icon icon={icon} size={18} strokeWidth={1.5} />
               </Link>
             ))}
           </div>
         </div>
 
         <div className="mt-8 border-t border-border pt-6">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <p>© {new Date().getFullYear()} Andreas Hofmann. All rights reserved.</p>
-            <p className="font-display">Built with Next.js and TypeScript.</p>
+          <div className="flex flex-col gap-2 font-mono text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} Andreas Hofmann</p>
+            <p>Built with Next.js and TypeScript</p>
           </div>
         </div>
       </div>

@@ -4,12 +4,12 @@ import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const SIZE = 44;
-const STROKE = 2;
+const STROKE = 1.5;
 const RADIUS = SIZE / 2 - STROKE / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 const SECTION_IDS = ["about", "experience", "stack", "projects", "contact"];
-const HEADER_OFFSET = 96;
+const HEADER_OFFSET = 64;
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -52,8 +52,8 @@ export function BackToTop() {
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`group fixed right-8 bottom-8 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-card shadow-md transition-all duration-300 hover:scale-[1.08] hover:shadow-lg ${
-          visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+        className={`group fixed right-6 bottom-6 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition-[opacity,transform,background-color] duration-300 ease-out hover:bg-raised focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none md:right-8 md:bottom-8 ${
+          visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
         {/* Progress ring */}
@@ -73,11 +73,14 @@ export function BackToTop() {
             strokeDasharray={CIRCUMFERENCE}
             strokeDashoffset={offset}
             strokeLinecap="round"
-            className="text-primary transition-[stroke-dashoffset] duration-500"
+            className="text-faint transition-[stroke-dashoffset] duration-500 ease-out"
           />
         </svg>
 
-        <ArrowUp className="relative h-4 w-4 text-muted-foreground transition-colors duration-200 group-hover:text-primary" />
+        <ArrowUp
+          className="relative h-4 w-4 text-muted-foreground transition-colors duration-150 group-hover:text-foreground"
+          strokeWidth={1.5}
+        />
       </button>
     </>
   );

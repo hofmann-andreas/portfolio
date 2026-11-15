@@ -22,18 +22,11 @@ export function Heading(props: HeadingProps) {
   });
 
   const font = clsx({
-    "font-display text-3xl font-bold tracking-tight": type === "h1",
-    "font-display text-3xl font-semibold tracking-tight md:text-4xl": type === "h2",
-    "text-lg font-semibold": type === "h3",
-    "text-sm font-medium uppercase tracking-[0.15em] text-muted-foreground": type === "h4",
+    "text-4xl leading-tight font-medium tracking-[-0.02em]": type === "h1",
+    "text-[28px] leading-tight font-medium tracking-[-0.01em] md:text-[32px]": type === "h2",
+    "text-lg leading-snug font-medium": type === "h3",
+    "text-sm font-medium text-muted-foreground": type === "h4",
   });
 
-  return (
-    <Component
-      className={clsx(font, margin, className)}
-      style={type === "h2" ? { fontVariationSettings: '"SOFT" 50' } : undefined}
-    >
-      {children}
-    </Component>
-  );
+  return <Component className={clsx(font, margin, className)}>{children}</Component>;
 }

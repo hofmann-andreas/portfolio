@@ -8,49 +8,40 @@ interface SectionProps {
   children: ReactNode;
   id: string;
   title?: string;
-  eyebrow?: string;
+  /** Quiet mono meta next to the title, like a date range or a count. */
+  meta?: ReactNode;
   align?: "left" | "center" | "right";
   adornment?: ReactNode;
   hasMargin?: boolean;
-  alternate?: boolean;
 }
 
 export function Section(props: SectionProps) {
-  const {
-    children,
-    id,
-    title,
-    eyebrow,
-    align = "left",
-    adornment,
-    hasMargin = true,
-    alternate,
-  } = props;
+  const { children, id, title, meta, align = "left", adornment, hasMargin = true } = props;
 
   return (
-    <section id={id} className={clsx("scroll-mt-24", alternate && "bg-card/30")}>
+    <section id={id} className="scroll-mt-16 border-t border-border">
       <FadeIn>
         <div
-          className={clsx("mx-auto flex max-w-7xl flex-col px-6", {
-            "py-12 md:py-20": hasMargin,
+          className={clsx("mx-auto flex max-w-6xl flex-col px-6 md:px-8", {
+            "py-20 md:py-28": hasMargin,
           })}
         >
           {(title || adornment) && (
             <div
-              className={clsx("mb-10", {
-                "flex items-start justify-between": adornment,
-                "flex flex-col items-center text-center": !adornment && align === "center",
+              className={clsx("mb-12 flex gap-4", {
+                "items-end justify-between": adornment || meta,
+                "flex-col items-center text-center": !adornment && !meta && align === "center",
               })}
             >
-              <div>
-                {eyebrow && (
-                  <p className="mb-2.5 text-[11px] font-bold tracking-[0.28em] text-primary/80 uppercase">
-                    {eyebrow}
-                  </p>
-                )}
+              <div className="flex items-baseline gap-4">
                 {title && <Heading type="h2">{title}</Heading>}
+                {meta && (
+                  <span className="hidden font-mono text-xs text-faint tabular-nums sm:inline">
+                    {meta}
+                  </span>
+                )}
               </div>
-              {adornment && adornment}
+              {adornment}
             </div>
           )}
           {children}

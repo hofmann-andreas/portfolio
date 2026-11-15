@@ -30,18 +30,18 @@ export function ContactForm() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-6">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-5">
         {isSuccess && (
           <div
-            className="flex items-start gap-3 rounded-lg border border-green-500/20 bg-green-500/10 p-4"
+            className="flex items-start gap-3 rounded-lg border border-border bg-card p-4"
             role="status"
             aria-live="polite"
           >
-            <CheckCircle className="h-5 w-5 shrink-0 text-green-500" />
+            <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-positive" strokeWidth={1.5} />
             <div>
-              <p className="text-green-500">Message sent successfully!</p>
-              <p className="mt-1 text-sm text-green-500/80">
-                Thank you for reaching out. I&apos;ll get back to you soon.
+              <p className="text-sm font-medium text-foreground">Message sent</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Thanks for reaching out, I&apos;ll get back to you soon
               </p>
             </div>
           </div>
@@ -49,13 +49,14 @@ export function ContactForm() {
 
         {hasError && (
           <div
-            className="flex items-center gap-3 rounded-lg border border-destructive/40 bg-destructive/15 p-4"
+            className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-card p-4"
             role="alert"
             aria-live="polite"
           >
-            <AlertCircle className="h-5 w-5 shrink-0 text-destructive dark:text-red-400" />
-            <p className="text-sm text-destructive dark:text-red-400">
-              Something went wrong. Please try again or contact me via email directly.
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" strokeWidth={1.5} />
+            <p className="text-sm text-foreground">
+              The message didn&apos;t go through. Try again, or email me at
+              contact@hofmannandreas.com.
             </p>
           </div>
         )}
@@ -64,7 +65,6 @@ export function ContactForm() {
           type="text"
           id="name"
           label="Name"
-          placeholder="Your name"
           error={errors.name?.message}
           {...register("name", nameValidation)}
         />
@@ -72,7 +72,7 @@ export function ContactForm() {
           type="email"
           id="email"
           label="Email"
-          placeholder="your.email@example.com"
+          placeholder="you@example.com"
           error={errors.email?.message}
           {...register("email", emailValidation)}
         />
@@ -81,7 +81,6 @@ export function ContactForm() {
           <FormTextArea
             id="message"
             label="Message"
-            placeholder="Your message..."
             rows={5}
             error={errors.message?.message}
             {...register("message", messageValidation)}
@@ -90,10 +89,10 @@ export function ContactForm() {
 
         <Button type="submit" isFullWidth isLoading={isSubmitting} disabled={cooldownRemaining > 0}>
           {isSubmitting
-            ? "Sending..."
+            ? "Sending"
             : cooldownRemaining > 0
               ? `Try again in ${cooldownRemaining}s`
-              : "Send Message"}
+              : "Send message"}
         </Button>
       </form>
     </div>

@@ -5,7 +5,7 @@ export const scrollToSection = (id: string) => {
   if (!section) return;
 
   const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-  const offsetTop = sectionTop - 96;
+  const offsetTop = sectionTop - 64; // sticky header height
 
   window.scrollTo({
     top: offsetTop,

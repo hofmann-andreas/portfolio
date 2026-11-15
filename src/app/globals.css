@@ -2,125 +2,238 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  Ink ramp: neutrals tinted a touch toward blue-black, like ink on graph paper.
+  Three text roles: foreground (primary), muted-foreground (secondary), faint (meta).
+  One accent, cobalt: `primary` is the fill for the main action, `primary-ink` the
+  same hue tuned for lines and text on the page surface. In dark mode the main
+  action turns off-white, so the cobalt access pass is the only colored object.
+*/
 @theme {
-  /* Fonts */
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-app: #f5f6f8;
-  --color-foreground: #0c0e14;
+  --color-app: #f5f7fa;
   --color-card: #ffffff;
-  --color-card-foreground: #0c0e14;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #0c0e14;
-  --color-primary: #1d4ed8;
+  --color-raised: #eceff4;
+  --color-foreground: #111827;
+  --color-muted-foreground: #4b5565;
+  --color-faint: #6b7487;
+  --color-border: rgb(17 24 39 / 0.08);
+  --color-border-strong: rgb(17 24 39 / 0.22);
+
+  --color-primary: #1f48c7;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #eaecf2;
-  --color-secondary-foreground: #0c0e14;
-  --color-muted: #eaecf2;
-  --color-muted-foreground: #676a7c;
-  --color-accent: #e4e7ef;
-  --color-accent-foreground: #0c0e14;
-  --color-destructive: #d4183d;
-  --color-destructive-foreground: #ffffff;
-  --color-border: #dde0e8;
-  --color-input: transparent;
-  --color-input-background: #edf0f5;
-  --color-switch-background: #c4c8d4;
-  --color-ring: #3b82f6;
-  --color-radius: 0.625rem;
+  --color-primary-ink: #1f48c7;
+  --color-positive: #16a34a;
+  --color-destructive: #dc2626;
+
+  /* Tech stack categories: frontend shares the accent, the other two are quieter */
+  --color-series-frontend: #1f48c7;
+  --color-series-backend: #0c7a5f;
+  --color-series-tooling: #94600a;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --color-app: #1a222f;
-  --color-foreground: #e8eaed;
-  --color-card: #212936;
-  --color-card-foreground: #e8eaed;
-  --color-popover: #212936;
-  --color-popover-foreground: #e8eaed;
-  --color-primary: #93c5fd;
-  --color-primary-foreground: #0c1a2e;
-  --color-secondary: #2d3748;
-  --color-secondary-foreground: #e8eaed;
-  --color-muted: #2d3748;
-  --color-muted-foreground: #9ca3af;
-  --color-accent: #374151;
-  --color-accent-foreground: #e8eaed;
-  --color-destructive: #82181a;
-  --color-destructive-foreground: #fb2c36;
-  --color-border: #374151;
-  --color-input: #2d3748;
-  --color-input-background: #2d3748;
-  --color-ring: #93c5fd;
+  --color-app: #0b0d14;
+  --color-card: #11141c;
+  --color-raised: #1a1e28;
+  --color-foreground: #eef0f5;
+  --color-muted-foreground: #a3a9b8;
+  --color-faint: #7a8296;
+  --color-border: rgb(238 240 245 / 0.08);
+  --color-border-strong: rgb(238 240 245 / 0.16);
+
+  --color-primary: #eef0f5;
+  --color-primary-foreground: #0b0d14;
+  --color-primary-ink: #8ca8ff;
+  --color-positive: #4cc38a;
+  --color-destructive: #e5484d;
+
+  --color-series-frontend: #8ca8ff;
+  --color-series-backend: #5fc4a8;
+  --color-series-tooling: #e0b062;
 }
 
-/* ── Animations ──────────────────────────────────────────── */
-@keyframes hero-fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* One entrance on load, one for menus. Same curve everywhere. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes menu-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-18px); }
+/* Hero access pass: turns in once from a steep angle to its resting pose. */
+@keyframes pass-turn {
+  from {
+    transform: translate3d(0, 24px, -80px) rotateX(20deg) rotateY(-28deg);
+  }
+  to {
+    transform: none;
+  }
 }
 
-@keyframes shimmer {
-  from { background-position: -200% 0; }
-  to   { background-position:  200% 0; }
+@keyframes pass-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-@keyframes chip-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* A changed digit rolls up: the column holds old over new, and moves up by one. */
+@keyframes digit-roll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
 }
 
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes dot-pop {
-  0%   { opacity: 0; scale: 0; }
-  60%  { scale: 1.3; }
-  100% { opacity: 1; scale: 1; }
+@keyframes countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
 }
 
 @theme inline {
-  --animate-menu-in:       menu-in 0.2s ease-out forwards;
-  --animate-hero-fade-up:  hero-fade-up 0.65s ease-out both;
-  --animate-float:         float 7s ease-in-out infinite;
-  --animate-shimmer:       shimmer 3s linear infinite;
-  --animate-chip-in:       chip-in 0.4s ease-out both;
+  --animate-rise-in: rise-in 400ms var(--ease-out) both;
+  --animate-menu-in: menu-in 200ms var(--ease-out) both;
+  --animate-pass-fade: pass-fade 400ms var(--ease-out) 80ms both;
+  --animate-pass-turn: pass-turn 640ms var(--ease-out) 80ms both;
+  --animate-digit-roll: digit-roll 320ms var(--ease-out) both;
+  --animate-countdown: countdown 30s linear both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-fade-up,
-  .animate-float,
-  .animate-shimmer,
-  .animate-chip-in {
+  .animate-rise-in,
+  .animate-menu-in,
+  .animate-pass-fade,
+  .animate-pass-turn {
     animation: none !important;
-    opacity: 1;
-    transform: none;
   }
 
-  [style*="card-in"] {
+  /* Skip the roll but land on the new digit. The countdown keeps running: it drives the code. */
+  .animate-digit-roll {
     animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
+    transform: translateY(-50%);
   }
+}
+
+/*
+  Access pass material: the one colored object on the first screen. A cobalt face
+  (the accent hue, deepened) with a small top-to-bottom tone shift inside that hue,
+  a faint security print, a hairline edge and a soft neutral shadow, lit by a light
+  that follows the pointer. `--pass-x` and `--pass-y` (-1 to 1) are written by
+  access-pass.tsx.
+*/
+:root {
+  --pass-top: #1c3ea6;
+  --pass-bottom: #132c80;
+  --pass-light: rgb(255 255 255 / 0.14);
+  --pass-shadow: 0 1px 2px rgb(17 24 39 / 0.08), 0 32px 64px -24px rgb(17 24 39 / 0.4);
+}
+
+.dark {
+  --pass-top: #1a3a9c;
+  --pass-bottom: #112774;
+  --pass-light: rgb(255 255 255 / 0.1);
+  --pass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 32px 64px -24px rgb(0 0 0 / 0.75);
+}
+
+/* Text roles on the pass: the same three roles, re-inked in white for the cobalt face. */
+.pass-ink {
+  --color-foreground: rgb(255 255 255 / 0.96);
+  --color-muted-foreground: rgb(255 255 255 / 0.78);
+  --color-faint: rgb(255 255 255 / 0.7);
+  --color-border: rgb(255 255 255 / 0.16);
+  --color-primary-ink: rgb(255 255 255 / 0.9);
+  --color-positive: #62d69e;
+}
+
+/* Resting pose: a gentle lean on phones, turned toward the text beside it on desktop. */
+.pass-tilt {
+  --pass-rest-x: 2deg;
+  --pass-rest-y: -4deg;
+  transform: rotateX(calc(var(--pass-rest-x) - var(--pass-y, 0) * 6deg))
+    rotateY(calc(var(--pass-rest-y) + var(--pass-x, 0) * 6deg));
+  will-change: transform;
+}
+
+@media (min-width: 64rem) {
+  .pass-tilt {
+    --pass-rest-x: 2deg;
+    --pass-rest-y: -6deg;
+  }
+}
+
+.pass-face {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: linear-gradient(to bottom, var(--pass-top), var(--pass-bottom));
+  box-shadow: var(--pass-shadow);
+}
+
+.pass-light {
+  background: radial-gradient(closest-side, var(--pass-light), transparent);
+  transform: translate3d(
+    calc(-8% + var(--pass-x, 0) * 12%),
+    calc(-14% + var(--pass-y, 0) * 12%),
+    0
+  );
+}
+
+/* Brushed steel: a neutral metal, light catching the top-left edge. */
+.pass-chip {
+  border: 1px solid rgb(17 24 39 / 0.35);
+  background: linear-gradient(135deg, #eef0f4 0%, #b4bac5 45%, #dde1e7 70%, #a3aab6 100%);
+}
+
+.pass-chip > span {
+  background: rgb(17 24 39 / 0.3);
+}
+
+.pass-chip > span:nth-child(-n + 2) {
+  height: 1px;
+}
+
+.pass-chip > span:nth-child(3) {
+  width: 1px;
 }
 
 html {
   font-size: 16px;
   line-height: 1.6;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @layer base {
@@ -129,47 +242,15 @@ html {
     font-family: var(--font-sans);
   }
 
-  /* Grain texture overlay */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    pointer-events: none;
-    opacity: 0.085;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 300px 300px;
-  }
-
-  .dark body::after {
-    opacity: 0.045;
-  }
-
-  /* Hero name outline — primary stroke in light mode, foreground in dark */
-  .hero-name-outline {
-    color: transparent;
-    -webkit-text-stroke: 2px var(--color-primary);
-    opacity: 0.5;
-  }
-
-  .dark .hero-name-outline {
-    -webkit-text-stroke: 2px var(--color-foreground);
-    opacity: 0.65;
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary-ink) 28%, transparent);
   }
 
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #0a0a0a !important;
-    caret-color: #0a0a0a;
-    transition: background-color 5000s ease-in-out 0s;
-  }
-
-  .dark input:-webkit-autofill,
-  .dark input:-webkit-autofill:hover,
-  .dark input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #e8eaed !important;
-    caret-color: #e8eaed;
+    -webkit-text-fill-color: var(--color-foreground) !important;
+    caret-color: var(--color-foreground);
     transition: background-color 5000s ease-in-out 0s;
   }
 }

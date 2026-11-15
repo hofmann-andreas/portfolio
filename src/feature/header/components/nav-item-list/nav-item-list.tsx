@@ -38,7 +38,7 @@ export function NavItemList({
             <Button
               key={navItem.id}
               variant="secondary"
-              className={clsx(isMobile ? "mt-2 px-8! py-2.5! text-lg!" : "px-4! py-2!")}
+              className={clsx(isMobile ? "mt-4 w-full" : "ml-2 h-8! px-3! text-[13px]!")}
               onClick={() => downloadFile({ href, fileName })}
             >
               {navItem.label}
@@ -49,28 +49,22 @@ export function NavItemList({
         const isActive = activeSection === navItem.id;
 
         return (
-          <div key={navItem.id} className={clsx(!isMobile && "relative pb-px")}>
-            <Button
-              variant="text"
-              className={clsx(
-                isMobile && "py-2 text-2xl font-medium",
-                !isMobile &&
-                  (isActive
-                    ? "text-foreground after:hidden hover:text-foreground!"
-                    : "text-muted-foreground hover:text-foreground!"),
-                isMobile && (isActive ? "text-primary" : "text-muted-foreground")
-              )}
-              onClick={() => handleClick(navItem.id)}
-            >
-              {navItem.label}
-            </Button>
-            {!isMobile && (
-              <span
-                className="absolute bottom-0 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-primary transition-all duration-300 ease-out"
-                style={{ width: isActive ? "1.25rem" : "0" }}
-              />
+          <button
+            key={navItem.id}
+            onClick={() => handleClick(navItem.id)}
+            aria-current={isActive ? "true" : undefined}
+            className={clsx(
+              "cursor-pointer rounded-lg transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none",
+              isMobile
+                ? "flex h-12 w-full items-center text-xl"
+                : "flex h-8 items-center px-3 text-sm",
+              isActive
+                ? "text-foreground md:bg-raised"
+                : "text-muted-foreground hover:text-foreground"
             )}
-          </div>
+          >
+            {navItem.label}
+          </button>
         );
       })}
     </>

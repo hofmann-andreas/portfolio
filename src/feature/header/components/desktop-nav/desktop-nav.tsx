@@ -10,7 +10,7 @@ interface DesktopNavProps {
 
 export function DesktopNav({ navItems, activeSection }: DesktopNavProps) {
   return (
-    <nav className="hidden items-center gap-8 md:flex">
+    <nav className="hidden items-center gap-1 md:flex">
       <NavItemList navItems={navItems} activeSection={activeSection} />
     </nav>
   );

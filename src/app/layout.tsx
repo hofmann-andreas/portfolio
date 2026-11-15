@@ -3,20 +3,20 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Person, WebPage, WebSite } from "schema-dts";
 
-const jakarta = Plus_Jakarta_Sans({
+// Font variables live on <html> so `:root` can resolve --font-sans and --font-mono.
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-geist-mono",
   display: "swap",
-  axes: ["WONK", "opsz", "SOFT"],
 });
 
 import { JsonLd } from "@/components/json-ld/json-ld";
@@ -93,16 +93,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var t=localStorage.getItem('theme');document.documentElement.className=t==='light'?'':'dark';})()`,
+            __html: `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.classList.toggle('dark',t!=='light');})()`,
           }}
         />
         <JsonLd id="schema-graph" data={jsonLdGraph} />
       </head>
-      <body className={`${jakarta.variable} ${fraunces.variable}`}>
+      <body>
         {children}
         <Analytics />
         <SpeedInsights />

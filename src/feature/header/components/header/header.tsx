@@ -3,7 +3,6 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/button";
 import { ThemeToggle } from "@/components/theme-toggle/theme-toggle";
 
 import { useActiveSection } from "../../hooks/use-active-section";
@@ -54,29 +53,32 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 overflow-hidden border-b border-border bg-app/85 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="font-display text-sm font-semibold tracking-tight text-foreground">
-                Andreas Hofmann
-              </span>
-            </div>
+      <header className="sticky top-0 z-50 border-b border-border bg-app/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-8">
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="cursor-pointer rounded-md text-[15px] font-medium tracking-[-0.01em] text-foreground focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none"
+          >
+            Andreas Hofmann
+          </button>
 
-            <div className="flex items-center gap-4">
-              <DesktopNav navItems={navItems} activeSection={activeSection} />
-              <span className="hidden md:flex">
-                <ThemeToggle />
-              </span>
-              <Button
-                variant="text"
-                className="md:hidden"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              >
-                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-              </Button>
-            </div>
+          <div className="flex items-center gap-2">
+            <DesktopNav navItems={navItems} activeSection={activeSection} />
+            <span className="hidden md:flex">
+              <ThemeToggle />
+            </span>
+            <button
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-raised hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none md:hidden"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            >
+              {isMenuOpen ? (
+                <X className="h-5 w-5" strokeWidth={1.5} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.5} />
+              )}
+            </button>
           </div>
         </div>
       </header>
