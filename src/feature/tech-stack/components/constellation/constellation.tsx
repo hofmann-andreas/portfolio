@@ -1,21 +1,9 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import clsx from "clsx";
+import { useState } from "react";
 
-import { HUB_R, hubs, NODE_H, NODE_R, NODE_W } from "../../data/tech-stack-data";
-
-function subscribe(cb: () => void) {
-  const obs = new MutationObserver(cb);
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  return () => obs.disconnect();
-}
-function useDarkMode() {
-  return useSyncExternalStore(
-    subscribe,
-    () => document.documentElement.classList.contains("dark"),
-    () => false
-  );
-}
+import { HUB_R, hubs, NODE_H, NODE_R, NODE_W, seriesClasses } from "../../data/tech-stack-data";
 
 /** Point on the hub circle edge facing toward (tx, ty). */
 function hubEdge(hx: number, hy: number, tx: number, ty: number) {
@@ -39,37 +27,26 @@ function rectEdge(hx: number, hy: number, cx: number, cy: number) {
 }
 
 export function Constellation() {
-  const [hovered, setHovered] = useState<string | null>(null);
-  const isDark = useDarkMode();
+  const [hovered, setHovered] = useState<{ label: string; hub: string } | null>(null);
 
   return (
     <div className="relative w-full overflow-hidden rounded-2xl border border-border bg-card">
-      {/* ambient blobs */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute top-4 -left-8 h-64 w-64 rounded-full bg-blue-500/5 blur-3xl" />
-        <div className="absolute right-12 bottom-4 h-52 w-52 rounded-full bg-emerald-500/5 blur-3xl" />
-        <div className="absolute top-8 right-32 h-48 w-48 rounded-full bg-amber-500/5 blur-3xl" />
-      </div>
-
       <svg
         viewBox="0 0 860 490"
-        className="w-full"
-        aria-label="Technology constellation diagram"
+        className="w-full font-sans"
+        aria-label="Technologies grouped into frontend, backend and tooling"
         role="img"
       >
-        {hubs.map(({ label, hue, x: hx, y: hy, nodes }, hubIndex) => {
-          const l = isDark ? 65 : 52;
-          const hubColor = `hsl(${hue} 72% ${l}%)`;
-
+        {hubs.map(({ label: hubLabel, series, x: hx, y: hy, nodes }) => {
+          const tone = seriesClasses[series];
           return (
-            <g key={label}>
-              {/* edges — from hub circle edge to rect edge */}
+            <g key={hubLabel}>
               {nodes.map((n) => {
                 const cx = n.x + NODE_W / 2;
                 const cy = n.y + NODE_H / 2;
                 const from = hubEdge(hx, hy, cx, cy);
                 const to = rectEdge(hx, hy, cx, cy);
-                const isActive = hovered === n.label;
+                const isActive = hovered?.label === n.label;
                 return (
                   <line
                     key={n.label}
@@ -77,65 +54,43 @@ export function Constellation() {
                     y1={from.y}
                     x2={to.x}
                     y2={to.y}
-                    stroke={hubColor}
-                    strokeWidth={isActive ? 1.4 : 0.7}
-                    opacity={isActive ? 0.55 : 0.22}
-                    style={{ transition: "opacity 0.2s, stroke-width 0.2s" }}
+                    strokeWidth={isActive ? 1.5 : 1}
+                    className={clsx(
+                      tone.stroke,
+                      "transition-opacity duration-150",
+                      isActive ? "opacity-100" : "opacity-35"
+                    )}
                   />
                 );
               })}
 
-              {/* hub circle */}
-              <g style={{ cursor: "default" }}>
-                <circle
-                  cx={hx}
-                  cy={hy}
-                  r={HUB_R}
-                  fill={`hsl(${hue} 75% 52% / 0.10)`}
-                  stroke={hubColor}
-                  strokeWidth={1.2}
-                />
-                <text
-                  x={hx}
-                  y={hy - 4}
-                  textAnchor="middle"
-                  fill={hubColor}
-                  fontSize={10.5}
-                  fontFamily="'Fraunces', Georgia, serif"
-                  fontStyle="italic"
-                >
-                  {label}
-                </text>
-                <text
-                  x={hx}
-                  y={hy + 9}
-                  textAnchor="middle"
-                  fill={hubColor}
-                  fontSize={6.5}
-                  opacity={0.7}
-                  fontFamily="'Plus Jakarta Sans', sans-serif"
-                  letterSpacing="0.1em"
-                >
-                  {String(hubIndex + 1).padStart(2, "0")}
-                </text>
-              </g>
+              <circle cx={hx} cy={hy} r={HUB_R} className={clsx(tone.fill, "opacity-12")} />
+              <circle
+                cx={hx}
+                cy={hy}
+                r={HUB_R}
+                fill="none"
+                strokeWidth={1}
+                className={tone.stroke}
+              />
+              <text
+                x={hx}
+                y={hy + 4}
+                textAnchor="middle"
+                fontSize={11}
+                fontWeight={500}
+                className={tone.fill}
+              >
+                {hubLabel}
+              </text>
 
-              {/* skill nodes */}
               {nodes.map((n) => {
-                const isActive = hovered === n.label;
-                const cx = n.x + NODE_W / 2;
-                const cy = n.y + NODE_H / 2;
+                const isActive = hovered?.label === n.label;
                 return (
                   <g
                     key={n.label}
-                    onMouseEnter={() => setHovered(n.label)}
+                    onMouseEnter={() => setHovered({ label: n.label, hub: hubLabel })}
                     onMouseLeave={() => setHovered(null)}
-                    style={{
-                      cursor: "default",
-                      transform: isActive ? "scale(1.14)" : "scale(1)",
-                      transformOrigin: `${cx}px ${cy}px`,
-                      transition: "transform 0.22s cubic-bezier(.34,1.56,.64,1)",
-                    }}
                   >
                     <rect
                       x={n.x}
@@ -143,29 +98,33 @@ export function Constellation() {
                       width={NODE_W}
                       height={NODE_H}
                       rx={NODE_R}
-                      fill={`hsl(${hue} 75% 52% / ${isActive ? 0.16 : 0.08})`}
-                      stroke={`hsl(${hue} 70% 55% / ${isActive ? 0.7 : 0.38})`}
-                      strokeWidth={isActive ? 1 : 0.8}
-                      style={{
-                        filter: isActive
-                          ? `drop-shadow(0 2px 8px hsl(${hue} 70% 55% / 0.35))`
-                          : "none",
-                        transition: "all 0.2s",
-                      }}
+                      className="fill-card"
+                    />
+                    <rect
+                      x={n.x}
+                      y={n.y}
+                      width={NODE_W}
+                      height={NODE_H}
+                      rx={NODE_R}
+                      strokeWidth={1}
+                      className={clsx(
+                        tone.fill,
+                        tone.stroke,
+                        "transition-[fill-opacity,stroke-opacity] duration-150",
+                        isActive
+                          ? "[fill-opacity:0.18] [stroke-opacity:1]"
+                          : "[fill-opacity:0.08] [stroke-opacity:0.45]"
+                      )}
                     />
                     <text
-                      x={cx}
+                      x={n.x + NODE_W / 2}
                       y={n.y + 14.5}
                       textAnchor="middle"
-                      fill={
-                        isDark
-                          ? `hsl(${hue} 75% ${isActive ? 78 : 68}%)`
-                          : `hsl(${hue} 55% ${isActive ? 38 : 44}%)`
-                      }
                       fontSize={9}
-                      fontFamily="'Plus Jakarta Sans', sans-serif"
-                      fontWeight={isActive ? "600" : "500"}
-                      style={{ transition: "fill 0.2s" }}
+                      className={clsx(
+                        "transition-colors duration-150",
+                        isActive ? "fill-foreground" : "fill-muted-foreground"
+                      )}
                     >
                       {n.label}
                     </text>
@@ -177,11 +136,9 @@ export function Constellation() {
         })}
       </svg>
 
-      <div className="absolute right-0 bottom-3 left-0 flex justify-center">
-        <span className="text-[10px] font-medium tracking-[0.12em] text-muted-foreground/50 uppercase">
-          {hovered ?? "hover a node"}
-        </span>
-      </div>
+      <p className="pb-4 text-center font-mono text-xs text-faint" aria-live="polite">
+        {hovered ? `${hovered.label} · ${hovered.hub}` : "Hover a technology"}
+      </p>
     </div>
   );
 }

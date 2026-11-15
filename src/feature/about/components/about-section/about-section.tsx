@@ -1,57 +1,55 @@
-import { AnimatedCounter } from "@/components/animated-counter/animated-counter";
 import { Section } from "@/components/section";
+import { techStack } from "@/feature/tech-stack/data/tech-stack-data";
 
-const stats = [
-  { value: "4+", label: "Years experience" },
-  { value: "15+", label: "Technologies" },
-  { value: "4", label: "Production apps" },
+/** Counted from the list the Stack section renders, so the two always agree. */
+const technologyCount = techStack.reduce((sum, group) => sum + group.technologies.length, 0);
+
+/** Figures only this CV has, each with a caption that says what it counts. */
+const facts: Array<{ value: string; caption: string }> = [
+  { value: "6 years", caption: "At Interdiscount, from apprentice to developer" },
+  { value: "3 frontends", caption: "interdiscount.ch, Supercard and Telesales" },
+  {
+    value: `${technologyCount} technologies`,
+    caption: "Across frontend, backend and tooling",
+  },
 ];
 
 export function AboutSection() {
   return (
     <Section id="about">
-      <div className="mx-auto max-w-3xl">
-        <p className="mb-6 text-[11px] font-bold tracking-[0.28em] text-primary/80 uppercase">
-          01 ——— About
-        </p>
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <p className="text-sm text-muted-foreground lg:col-span-3 lg:pt-2">About</p>
 
-        <h2 className="font-display text-3xl leading-[1.1] font-semibold tracking-tight text-foreground md:text-4xl lg:text-5xl">
-          I build production-grade web experiences — the kind that{" "}
-          <span className="text-primary">tens of thousands</span> of people use every day.
-        </h2>
+        <div className="lg:col-span-9">
+          <h2 className="max-w-[24ch] text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-[40px]">
+            I build web apps that tens of thousands of people use every day
+          </h2>
 
-        <div className="mt-10 grid gap-5 text-muted-foreground sm:grid-cols-2 md:text-[1.0625rem]">
-          <p>
-            At Interdiscount, I work on a high-traffic e-commerce platform — building new features,
-            migrating legacy architectures, and ensuring production stability with Next.js and
-            TypeScript.
-          </p>
-          <p>
-            While my main strength is frontend engineering, I also bring solid full-stack knowledge
-            with Node.js, REST APIs, and relational databases — letting me collaborate effectively
-            across the stack.
-          </p>
-        </div>
+          {/* The path behind the hero: what the hero and card do not already say. */}
+          <div className="mt-10 grid max-w-3xl gap-6 leading-relaxed text-muted-foreground sm:grid-cols-2">
+            <p>
+              I started at Interdiscount as an apprentice in 2020 and spent four years on
+              interdiscount.ch, including its move from React to Next.js. Since 2024 I have been a
+              developer on the team.
+            </p>
+            <p>
+              Frontend is where I am strongest. I also work with Node.js, Express, REST APIs and
+              MySQL, so I can meet backend teams halfway, and I led the frontend side of the SAP
+              Commerce JDK 21 upgrade.
+            </p>
+          </div>
 
-        {/* Stats below */}
-        <div className="relative mt-14 flex divide-x divide-border border-t border-border pt-10">
-          {/* Primary accent at the start of the rule */}
-          <div
-            className="pointer-events-none absolute -top-px left-0 h-px w-24 bg-primary"
-            aria-hidden="true"
-          />
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-1 flex-col items-center px-6 first:pl-0 last:pr-0"
-            >
-              <AnimatedCounter
-                value={stat.value}
-                className="block font-display text-5xl font-bold text-primary tabular-nums md:text-6xl"
-              />
-              <span className="mt-2 block text-sm text-muted-foreground">{stat.label}</span>
-            </div>
-          ))}
+          <dl className="mt-16 grid gap-6 border-t border-border pt-8 xl:grid-cols-3 xl:gap-8">
+            {facts.map((fact) => (
+              // The caption is the term and the figure its value; the figure is shown first.
+              <div key={fact.value} className="flex flex-col-reverse justify-end gap-2">
+                <dt className="text-sm leading-relaxed text-muted-foreground">{fact.caption}</dt>
+                <dd className="text-[32px] leading-none font-medium tracking-[-0.02em] whitespace-nowrap text-foreground tabular-nums">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </Section>

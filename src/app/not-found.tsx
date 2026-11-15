@@ -1,8 +1,6 @@
-import { Home } from "lucide-react";
 import { Metadata } from "next";
 
 import { ButtonLink } from "@/components/button";
-import { Heading } from "@/components/heading";
 import { Link } from "@/components/link/link";
 
 export const metadata: Metadata = {
@@ -16,54 +14,42 @@ export const metadata: Metadata = {
   },
 };
 
+const sections = [
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#contact", label: "Contact" },
+];
+
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
-      <div className="relative z-10 w-full max-w-2xl text-center">
-        <div className="mb-8">
-          <Heading
-            type="h1"
-            className="bg-linear-to-br from-primary to-primary/50 bg-clip-text text-[150px] leading-none text-transparent md:text-[200px]"
-          >
-            404
-          </Heading>
-        </div>
+    <div className="flex min-h-screen items-center px-6 md:px-8">
+      <div className="mx-auto w-full max-w-xl">
+        <p className="font-mono text-xs text-faint">Error 404</p>
+        <h1 className="mt-4 text-[44px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]">
+          Page not found
+        </h1>
+        <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
+          The page you&apos;re looking for doesn&apos;t exist. It might have been moved or deleted.
+        </p>
 
-        <div className="mb-12 space-y-4">
-          <Heading type="h2">Page Not Found</Heading>
-          <p className="mx-auto max-w-md text-muted-foreground">
-            Oops! The page you&apos;re looking for doesn&apos;t exist. It might have been moved or
-            deleted.
-          </p>
-        </div>
-
-        <div className="flex flex-row justify-center">
-          <ButtonLink href="/">
-            <Home className="h-5 w-5" />
-            Back to Home
+        <div className="mt-10">
+          <ButtonLink href="/" className="inline-flex">
+            Back to home
           </ButtonLink>
         </div>
 
-        <div className="mt-16 border-t border-border pt-8">
-          <p className="mb-4 text-sm text-muted-foreground">Looking for something specific?</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/#about" className="text-sm text-primary hover:underline">
-              About
-            </Link>
-            <span className="text-muted-foreground">•</span>
-            <Link href="/#experience" className="text-sm text-primary hover:underline">
-              Experience
-            </Link>
-            <span className="text-muted-foreground">•</span>
-            <Link href="/#projects" className="text-sm text-primary hover:underline">
-              Projects
-            </Link>
-            <span className="text-muted-foreground">•</span>
-
-            <Link href="/#contact" className="text-sm text-primary hover:underline">
-              Contact
-            </Link>
-          </div>
+        <div className="mt-16 border-t border-border pt-6">
+          <p className="text-sm text-faint">Or go straight to a section</p>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            {sections.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className="text-sm text-muted-foreground hover:text-foreground">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>

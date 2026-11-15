@@ -17,11 +17,10 @@ export function FormTextArea(props: FormTextAreaProps) {
         {...rest}
         aria-describedby={error && rest.id ? `${rest.id}-error` : undefined}
         className={clsx(
-          "w-full rounded border bg-white px-4 py-2.5 transition-colors placeholder:text-muted-foreground/50 focus:ring-2 focus:outline-none dark:bg-input-background",
+          "w-full rounded-lg border bg-card px-3 py-3 text-[15px] text-foreground transition-colors duration-150 placeholder:text-faint focus:ring-2 focus:outline-none dark:bg-raised",
           {
-            "border-destructive focus:ring-destructive dark:border-red-400 dark:focus:ring-red-400":
-              error,
-            "border-foreground/[0.28] focus:ring-primary dark:border-border": !error,
+            "border-destructive focus:ring-destructive/40": error,
+            "border-border-strong focus:border-primary-ink focus:ring-primary-ink/40": !error,
           }
         )}
       />

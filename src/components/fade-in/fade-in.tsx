@@ -8,15 +8,21 @@ interface FadeInProps {
   className?: string;
 }
 
+/**
+ * Fades a block in once it enters the viewport.
+ *
+ * Starts hidden on both server and client so hydration matches. Reduced motion is
+ * handled in CSS (`motion-reduce:`), so those users see the content right away. An
+ * earlier version read the media query in the initial state, which mismatched the
+ * server HTML and left every section stuck at opacity 0.
+ */
 export function FadeIn({ children, className }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(
-    () =>
-      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (visible) return;
+    const el = ref.current;
+    if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -28,16 +34,16 @@ export function FadeIn({ children, className }: FadeInProps) {
       { threshold: 0.05, rootMargin: "0px 0px -40px 0px" }
     );
 
-    if (ref.current) observer.observe(ref.current);
+    observer.observe(el);
     return () => observer.disconnect();
-  }, [visible]);
+  }, []);
 
   return (
     <div
       ref={ref}
       className={clsx(
-        "transition-all duration-700 ease-out",
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+        "transition-[opacity,transform] duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
+        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
         className
       )}
     >

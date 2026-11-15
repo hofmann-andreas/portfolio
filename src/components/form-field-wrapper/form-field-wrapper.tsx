@@ -12,7 +12,7 @@ export function FormFieldWrapper(props: FormFieldWrapperProps) {
   const { children, label, error, id } = props;
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-foreground">
+      <label htmlFor={id} className="text-sm text-muted-foreground">
         {label}
       </label>
 
@@ -22,11 +22,11 @@ export function FormFieldWrapper(props: FormFieldWrapperProps) {
         {error && (
           <p
             id={id ? `${id}-error` : undefined}
-            className="flex items-center gap-1 text-sm text-destructive dark:text-red-400"
+            className="flex items-center gap-2 text-sm text-destructive"
             role="alert"
             aria-live="polite"
           >
-            <AlertCircle className="h-4 w-4" />
+            <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             {error}
           </p>
         )}

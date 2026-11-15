@@ -3,19 +3,13 @@ import { ExperienceData } from "../types";
 export const experiences: Array<ExperienceData> = [
   {
     id: "interdiscount-dev",
-    role: "Frontend Developer",
+    role: "Software Developer",
     company: "Interdiscount",
     companyUrl: "https://www.interdiscount.ch",
-    period: "Aug 2024 - Present",
+    start: "2024-08",
     isCurrent: true,
     description:
-      "I work on a large-scale e-commerce platform, focusing on frontend development and migrations using Next.js and TypeScript. My role involves maintaining production systems, improving platform stability, and collaborating closely with cross-functional teams in an agile environment.",
-    focusAreas: [
-      "Develop and maintain Interdiscount.ch using Next.js and TypeScript",
-      "Contribute to frontend migrations to improve scalability and long-term maintainability",
-      "Migrate and maintain the Supercard frontend from Next.js v13 to v15",
-      "Provide 3rd-level support and incident handling for production systems",
-    ],
+      "I build the frontends of interdiscount.ch, Supercard and the Telesales app with Next.js and TypeScript. Most of my work is around login and security: two-factor authentication, the move to OAuth2 and httpOnly session cookies. I also led the frontend side of the SAP Commerce JDK 21 upgrade.",
     stack: [
       "Next.js",
       "React",
@@ -36,15 +30,10 @@ export const experiences: Array<ExperienceData> = [
     id: "interdiscount-apprentice",
     role: "Software Developer Apprentice",
     company: "Interdiscount",
-    period: "Aug 2020 - Jul 2024",
+    start: "2020-08",
+    end: "2024-07",
     description:
-      "During my apprenticeship at Interdiscount, I worked on customer-facing features for a production e-commerce platform. I gained hands-on experience with modern frontend technologies and learned how to develop, test, and maintain features in a professional, agile setup.",
-    focusAreas: [
-      "Built and enhanced features using Next.js and TypeScript",
-      "Developed an internal tool to support branch employees",
-      "Implemented a redesigned wishlist feature with a Next.js frontend and Express.js backend",
-      "Worked closely with experienced developers, designers, and product owners",
-    ],
+      "Four years on interdiscount.ch, including the React to Next.js migration. My final project (IPA, graded 5.5) was the product comparison feature, built alone with its own tracking backend.",
     stack: [
       "Next.js",
       "React",
@@ -64,14 +53,10 @@ export const experiences: Array<ExperienceData> = [
     id: "noser-young-foundation",
     role: "Software Developer Apprentice (Foundation Year)",
     company: "Noser Young",
-    period: "Aug 2020 - Jul 2021",
+    start: "2020-08",
+    end: "2021-07",
     description:
-      "In my foundation year at Noser Young, I was introduced to professional software development through real-world client projects. I worked with multiple technologies and built a strong technical base that laid the groundwork for my later specialization in web development.",
-    focusAreas: [
-      "Implemented features for a course management application using AngularJS",
-      "Built projects with HTML, CSS, JavaScript, PHP, C#, and React Native",
-      "Learned structured development practices and team collaboration in a professional environment",
-    ],
+      "Real client projects in AngularJS, PHP, C# and React Native, the base for my later focus on web development.",
     stack: ["AngularJS", "React Native", "JavaScript", "PHP", "C#", "MySQL", "HTML", "CSS"],
   },
 ];
