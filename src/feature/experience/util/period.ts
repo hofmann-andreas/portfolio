@@ -1,4 +1,4 @@
-import { ExperienceData, YearMonth } from "../types";
+import { ExperienceData, YearMonth } from "../types/experience";
 
 /** "2024-08" → "08.2024", the format used on the CV. */
 export function formatYearMonth(value: YearMonth) {

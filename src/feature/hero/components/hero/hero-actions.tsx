@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/components/button";
-import { scrollToSection } from "@/utils/scroll-to-section";
+import { Button } from "@/components/button/button/button";
+import { scrollToSection } from "@/utils/scroll-to-section/scroll-to-section";
 
 export function HeroActions() {
   return (

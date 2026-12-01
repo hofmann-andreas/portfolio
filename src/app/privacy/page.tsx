@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import NextLink from "next/link";
 import { ReactNode } from "react";
 
-import { Heading } from "@/components/heading";
-import { Footer } from "@/feature/footer/components/footer";
+import { Heading } from "@/components/heading/heading";
+import { Footer } from "@/feature/footer/components/footer/footer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy – Andreas Hofmann",

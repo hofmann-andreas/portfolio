@@ -1,11 +1,11 @@
 import clsx from "clsx";
 
-import { Button } from "@/components/button";
-import { scrollToSection } from "@/utils/scroll-to-section";
+import { Button } from "@/components/button/button/button";
+import { scrollToSection } from "@/utils/scroll-to-section/scroll-to-section";
 
-import { NavItem } from "../../types";
-import { downloadFile } from "../../util/download-file";
-import { isDownloadItem } from "../../util/is-download-item";
+import { NavItem } from "../../types/header";
+import { downloadFile } from "../../util/download-file/download-file";
+import { isDownloadItem } from "../../util/is-download-item/is-download-item";
 
 interface NavItemListProps {
   navItems: Array<NavItem>;

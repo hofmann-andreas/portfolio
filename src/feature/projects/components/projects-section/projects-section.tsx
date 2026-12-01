@@ -2,12 +2,12 @@ import clsx from "clsx";
 import { ArrowUpRight, Check, Lock } from "lucide-react";
 import Image from "next/image";
 
-import { Icon } from "@/components/icon";
-import { Section } from "@/components/section";
+import { Icon } from "@/components/icon/icon";
+import { Section } from "@/components/section/section";
 
 import { projects } from "../../data/projects";
 import { MoreProjects } from "../more-projects/more-projects";
-import { ProjectListV1 } from "../project-list-v1";
+import { ProjectListV1 } from "../project-list-v1/project-list-v1";
 
 interface ProjectImage {
   src: string;

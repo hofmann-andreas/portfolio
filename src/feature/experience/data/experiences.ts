@@ -1,4 +1,4 @@
-import { ExperienceData } from "../types";
+import { ExperienceData } from "../types/experience";
 
 export const experiences: Array<ExperienceData> = [
   {

@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { fetchSubmitContactData } from "../api/fetch-submit-contact-data";
-import { ContactFormData } from "../types";
-import { useSubmitCooldown } from "../use-submit-cooldown";
+import { fetchSubmitContactData } from "../api/fetch-submit-contact-data/fetch-submit-contact-data";
+import { ContactFormData } from "../types/contact-form";
+import { useSubmitCooldown } from "../use-submit-cooldown/use-submit-cooldown";
 
 export const useContactSubmit = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);

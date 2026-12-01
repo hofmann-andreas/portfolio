@@ -3,13 +3,17 @@
 import { AlertCircle, CheckCircle } from "lucide-react";
 import { SubmitHandler, useForm } from "react-hook-form";
 
-import { Button } from "@/components/button";
-import { FormInput } from "@/components/form-input";
-import { FormTextArea } from "@/components/form-text-area";
-import { emailValidation, messageValidation, nameValidation } from "@/utils/form-validation";
+import { Button } from "@/components/button/button/button";
+import { FormInput } from "@/components/form-input/form-input";
+import { FormTextArea } from "@/components/form-text-area/form-text-area";
+import {
+  emailValidation,
+  messageValidation,
+  nameValidation,
+} from "@/utils/form-validation/form-validation";
 
-import { ContactFormData } from "../../types";
-import { useContactSubmit } from "../../use-contact-submit";
+import { ContactFormData } from "../../types/contact-form";
+import { useContactSubmit } from "../../use-contact-submit/use-contact-submit";
 
 export function ContactForm() {
   const {

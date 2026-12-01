@@ -1,4 +1,4 @@
-import { AccessPass } from "../access-pass";
+import { AccessPass } from "../access-pass/access-pass";
 import { HeroActions } from "./hero-actions";
 
 export function HeroSection() {

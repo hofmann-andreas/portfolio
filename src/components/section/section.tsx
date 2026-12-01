@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { ReactNode } from "react";
 
 import { FadeIn } from "@/components/fade-in/fade-in";
-import { Heading } from "@/components/heading";
+import { Heading } from "@/components/heading/heading";
 
 interface SectionProps {
   children: ReactNode;

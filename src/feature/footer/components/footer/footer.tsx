@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 
-import { Icon } from "@/components/icon";
+import { Icon } from "@/components/icon/icon";
 import { Link } from "@/components/link/link";
 
 export function Footer() {

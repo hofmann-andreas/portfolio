@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-import { EMAIL_PATTERN, MESSAGE_LENGTH, NAME_LENGTH, NAME_PATTERN } from "@/utils/form-validation";
+import {
+  EMAIL_PATTERN,
+  MESSAGE_LENGTH,
+  NAME_LENGTH,
+  NAME_PATTERN,
+} from "@/utils/form-validation/form-validation";
 
 // nodemailer needs Node's net/tls modules, which the Edge runtime doesn't have.
 export const runtime = "nodejs";
