@@ -8,7 +8,7 @@ import { Footer } from "@/feature/footer/components/footer";
 export const metadata: Metadata = {
   title: "Privacy Policy – Andreas Hofmann",
   description:
-    "What personal data hofmannandreas.com processes, why, who receives it and what rights you have.",
+    "What personal data hofmannandreas.com and invest.hofmannandreas.com process, why, who receives it and what rights you have.",
   alternates: {
     canonical: "https://hofmannandreas.com/privacy",
   },
@@ -78,9 +78,10 @@ export default function PrivacyPage() {
           <p className="mt-4 font-mono text-xs text-faint">Last updated {LAST_UPDATED}</p>
 
           <p className="mt-8 leading-relaxed text-muted-foreground">
-            This page explains which personal data this website processes, why, who receives it and
-            what rights you have. The site is run by a private person in Switzerland, so the Swiss
-            Federal Act on Data Protection (FADP) applies. The site sets no cookies.
+            This page explains which personal data this website and the investment calculator at
+            invest.hofmannandreas.com process, why, who receives it and what rights you have. Both
+            are run by a private person in Switzerland, so the Swiss Federal Act on Data Protection
+            (FADP) applies. Neither sets cookies.
           </p>
 
           <div className="mt-12 flex flex-col gap-10">
@@ -190,7 +191,20 @@ export default function PrivacyPage() {
               </p>
             </Block>
 
-            <Block title="7. Your rights">
+            <Block id="investment-calculator" title="7. Investment calculator">
+              <p>
+                The investment calculator at invest.hofmannandreas.com is also run by me and hosted
+                by Vercel. Only section 2 applies to it: Vercel processes the same technical data
+                when you open it.
+              </p>
+              <p>
+                Everything you enter stays on your device. The calculator works entirely in your
+                browser, sends nothing you type to a server and stores nothing in your browser. It
+                has no contact form and uses no Speed Insights or other measurement.
+              </p>
+            </Block>
+
+            <Block title="8. Your rights">
               <p>Under the FADP you can:</p>
               <List
                 items={[
@@ -208,7 +222,7 @@ export default function PrivacyPage() {
               </p>
             </Block>
 
-            <Block title="8. Changes">
+            <Block title="9. Changes">
               <p>
                 I update this page when the site changes. The date at the top shows the current
                 version.
