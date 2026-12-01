@@ -94,6 +94,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // globals.css scrolls smoothly; this tells Next to turn it off during route changes.
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
