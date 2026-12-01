@@ -3,7 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { ReactNode, useId, useState } from "react";
 
-import { Button } from "@/components/button";
+import { Button } from "@/components/button/button/button";
 
 interface MoreProjectsProps {
   count: number;

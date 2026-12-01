@@ -1,4 +1,4 @@
-import { NavItem } from "../../types";
+import { NavItem } from "../../types/header";
 
 export const isDownloadItem = (navItem: NavItem): boolean => {
   const { options } = navItem;

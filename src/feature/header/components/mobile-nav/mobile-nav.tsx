@@ -1,10 +1,10 @@
 "use client";
 
 import { ThemeToggle } from "@/components/theme-toggle/theme-toggle";
-import { scrollToSection } from "@/utils/scroll-to-section";
+import { scrollToSection } from "@/utils/scroll-to-section/scroll-to-section";
 
-import { NavItem } from "../../types";
-import { NavItemList } from "../nav-item-list";
+import { NavItem } from "../../types/header";
+import { NavItemList } from "../nav-item-list/nav-item-list";
 
 interface MobileNavProps {
   onNavigate: () => void;

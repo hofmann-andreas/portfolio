@@ -1,11 +1,11 @@
 import { Mail, MapPin } from "lucide-react";
 
-import { Icon } from "@/components/icon";
-import { Section } from "@/components/section";
+import { Icon } from "@/components/icon/icon";
+import { Section } from "@/components/section/section";
 
-import { ContactData } from "../../types";
-import { ContactForm } from "../contact-form";
-import { ContactMethod } from "../contact-method";
+import { ContactData } from "../../types/contact";
+import { ContactForm } from "../contact-form/contact-form";
+import { ContactMethod } from "../contact-method/contact-method";
 
 const contactMethods: Array<ContactData> = [
   {

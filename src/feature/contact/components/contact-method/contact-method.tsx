@@ -1,4 +1,4 @@
-import { ContactData } from "../../types";
+import { ContactData } from "../../types/contact";
 
 interface ContactMethodProps {
   method: ContactData;

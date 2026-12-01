@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle/theme-toggle";
 
 import { useActiveSection } from "../../hooks/use-active-section";
-import { NavItem } from "../../types";
-import { DesktopNav } from "../desktop-nav";
+import { NavItem } from "../../types/header";
+import { DesktopNav } from "../desktop-nav/desktop-nav";
 import { MobileNav } from "../mobile-nav/mobile-nav";
 
 const SECTION_IDS = ["about", "experience", "stack", "projects", "contact"];

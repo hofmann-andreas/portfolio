@@ -1,4 +1,4 @@
-import { ContactFormData } from "../../types";
+import { ContactFormData } from "../../types/contact-form";
 
 interface SubmitContactDataResponse {
   isSuccess: boolean;

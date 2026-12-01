@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { LayoutList, Share2 } from "lucide-react";
 import { useState } from "react";
 
-import { Section } from "@/components/section";
+import { Section } from "@/components/section/section";
 
 import { techStack } from "../../data/tech-stack-data";
 import { Constellation } from "../constellation/constellation";

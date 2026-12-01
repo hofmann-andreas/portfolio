@@ -1,4 +1,4 @@
-import { Section } from "@/components/section";
+import { Section } from "@/components/section/section";
 import { techStack } from "@/feature/tech-stack/data/tech-stack-data";
 
 /** Counted from the list the Stack section renders, so the two always agree. */

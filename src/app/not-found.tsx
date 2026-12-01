@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { ButtonLink } from "@/components/button";
+import { ButtonLink } from "@/components/button/button-link/button-link";
 import { Link } from "@/components/link/link";
 
 export const metadata: Metadata = {

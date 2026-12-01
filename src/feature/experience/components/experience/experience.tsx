@@ -1,6 +1,6 @@
 import clsx from "clsx";
 
-import { ExperienceData } from "../../types";
+import { ExperienceData } from "../../types/experience";
 import { formatPeriod } from "../../util/period";
 
 interface ExperienceProps {

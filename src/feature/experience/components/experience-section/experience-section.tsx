@@ -1,4 +1,4 @@
-import { Section } from "@/components/section";
+import { Section } from "@/components/section/section";
 
 import { experiences } from "../../data/experiences";
 import { formatYearMonth } from "../../util/period";

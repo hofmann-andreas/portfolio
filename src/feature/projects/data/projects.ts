@@ -1,3 +1,3 @@
-import { ProjectData } from "../types";
+import { ProjectData } from "../types/project";
 
 export const projects: Array<ProjectData> = [];

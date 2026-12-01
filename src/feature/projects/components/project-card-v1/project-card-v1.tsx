@@ -1,9 +1,9 @@
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 
-import { Icon } from "@/components/icon";
+import { Icon } from "@/components/icon/icon";
 
-import { ProjectData } from "../../types";
+import { ProjectData } from "../../types/project";
 
 interface ProjectCardV1Props {
   project: ProjectData;

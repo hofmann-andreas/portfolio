@@ -1,7 +1,7 @@
 "use client";
 
-import { NavItem } from "../../types";
-import { NavItemList } from "../nav-item-list";
+import { NavItem } from "../../types/header";
+import { NavItemList } from "../nav-item-list/nav-item-list";
 
 interface DesktopNavProps {
   navItems: Array<NavItem>;
