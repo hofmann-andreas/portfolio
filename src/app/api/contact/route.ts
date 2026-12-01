@@ -64,6 +64,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
+  // Valid JSON can still be null, an array or a primitive, which have no fields to read.
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+
   // Honeypot: the "website" field is hidden from people, so only bots fill it in.
   // Answer as if it worked so they don't learn to skip it.
   if (asText(body.website)) {
