@@ -15,7 +15,6 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "**" }],
     // 90 for project screenshots: thin UI text and lines smear at the default 75
     qualities: [75, 90],
   },

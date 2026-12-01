@@ -45,6 +45,14 @@ export function Footer() {
         <div className="mt-8 border-t border-border pt-6">
           <div className="flex flex-col gap-2 font-mono text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} Andreas Hofmann</p>
+            <nav aria-label="Legal" className="flex items-center gap-4">
+              <Link href="/privacy" className="text-faint">
+                Privacy policy
+              </Link>
+              <Link href="/privacy#legal-notice" className="text-faint">
+                Legal notice
+              </Link>
+            </nav>
             <p>Built with Next.js and TypeScript</p>
           </div>
         </div>

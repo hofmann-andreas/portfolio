@@ -5,3 +5,4 @@ next-env.d.ts
 next.config.ts
 package-lock.json
 dist
+pnpm-lock.yaml

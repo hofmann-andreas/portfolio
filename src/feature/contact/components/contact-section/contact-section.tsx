@@ -40,7 +40,7 @@ export function ContactSection() {
   return (
     <Section id="contact" title="Contact">
       <div className="grid gap-12 md:grid-cols-12 md:gap-16">
-        <div className="md:col-span-5">
+        <div className="min-w-0 md:col-span-5">
           <p className="max-w-[22ch] text-xl leading-snug text-foreground md:text-2xl">
             Have a role or a project in mind? Write to me
           </p>
@@ -58,7 +58,7 @@ export function ContactSection() {
           </ul>
         </div>
 
-        <div className="flex flex-col md:col-span-7">
+        <div className="flex min-w-0 flex-col md:col-span-7">
           <ContactForm />
         </div>
       </div>

@@ -1,16 +1,24 @@
+// Shared with the /api/contact route, which re-checks every field on the server.
+// Any script's letters plus combining marks, so Jürg, José, Zoë and Łukasz pass.
+// \s is safe here: the API route collapses whitespace before the name reaches a mail header.
+export const NAME_PATTERN = /^[\p{L}\p{M}\s'’.-]+$/u;
+export const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+export const NAME_LENGTH = { min: 2, max: 50 };
+export const MESSAGE_LENGTH = { min: 20, max: 1000 };
+
 export const nameValidation = {
   required: "Name is required",
   minLength: {
-    value: 2,
-    message: "Name must be at least 2 characters",
+    value: NAME_LENGTH.min,
+    message: `Name must be at least ${NAME_LENGTH.min} characters`,
   },
   maxLength: {
-    value: 50,
-    message: "Name cannot exceed 50 characters",
+    value: NAME_LENGTH.max,
+    message: `Name cannot exceed ${NAME_LENGTH.max} characters`,
   },
   pattern: {
-    value: /^[a-zA-Z\s'-]+$/,
-    message: "Name can only contain letters, spaces, hyphens, and apostrophes",
+    value: NAME_PATTERN,
+    message: "Name can only contain letters, spaces, hyphens, apostrophes and periods",
   },
   validate: {
     notOnlySpaces: (value: string) => value.trim().length > 0 || "Name cannot be only spaces",
@@ -20,7 +28,7 @@ export const nameValidation = {
 export const emailValidation = {
   required: "Email is required",
   pattern: {
-    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    value: EMAIL_PATTERN,
     message: "Please enter a valid email address",
   },
   validate: {
@@ -31,15 +39,15 @@ export const emailValidation = {
 export const messageValidation = {
   required: "Message is required",
   minLength: {
-    value: 20,
-    message: "Message must be at least 20 characters",
+    value: MESSAGE_LENGTH.min,
+    message: `Message must be at least ${MESSAGE_LENGTH.min} characters`,
   },
   maxLength: {
-    value: 1000,
-    message: "Message cannot exceed 1000 characters",
+    value: MESSAGE_LENGTH.max,
+    message: `Message cannot exceed ${MESSAGE_LENGTH.max} characters`,
   },
   validate: {
     notOnlySpaces: (value: string) =>
-      value.trim().length >= 20 || "Message must contain actual text",
+      value.trim().length >= MESSAGE_LENGTH.min || "Message must contain actual text",
   },
 };

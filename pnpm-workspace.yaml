@@ -1,3 +1,13 @@
+# Both ship prebuilt native binaries, so their install scripts aren't needed.
 allowBuilds:
-  sharp: set this to true or false
-  unrs-resolver: set this to true or false
+  sharp: false
+  unrs-resolver: false
+
+# These plugins (pulled in by eslint-config-next) haven't declared ESLint 10 support yet.
+# Every rule was run under ESLint 10: only the five turned off at the end of
+# eslint.config.mjs crash. Remove this once eslint-config-next ships versions that support 10.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-react>eslint: "10"
+    eslint-plugin-jsx-a11y>eslint: "10"
+    eslint-plugin-import>eslint: "10"

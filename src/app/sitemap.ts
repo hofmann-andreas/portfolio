@@ -8,5 +8,11 @@ export default function Sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: "https://hofmannandreas.com/privacy",
+      lastModified: new Date("2026-12-01"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }
