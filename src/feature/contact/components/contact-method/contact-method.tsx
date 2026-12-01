@@ -13,7 +13,10 @@ export function ContactMethod(props: ContactMethodProps) {
       <span className="flex w-5 shrink-0 justify-center text-faint transition-colors duration-150 group-hover:text-foreground">
         {icon}
       </span>
-      <span className="w-20 shrink-0 text-sm text-faint">{label}</span>
+      {/* Visual label only where the row has room; the icon carries it on phones and in the narrow two-column range. */}
+      <span className="w-20 shrink-0 text-sm text-faint max-sm:sr-only md:max-lg:sr-only">
+        {label}
+      </span>
       <span className="min-w-0 truncate text-[15px] text-foreground">{text}</span>
     </>
   );

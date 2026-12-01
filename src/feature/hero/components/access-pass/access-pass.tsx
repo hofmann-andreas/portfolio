@@ -130,7 +130,7 @@ export function AccessPass() {
   return (
     // Opacity lives outside the 3D chain: an element below 1 opacity flattens its children.
     <div className="animate-pass-fade">
-      <div ref={stageRef} className="mx-auto w-full max-w-[420px] [perspective:1200px]">
+      <div ref={stageRef} className="mx-auto w-full max-w-105 perspective-distant">
         <div className="animate-pass-turn transform-3d">
           <div ref={tiltRef} className="pass-tilt relative transform-3d">
             <div aria-hidden="true" className="pass-face absolute inset-0 rounded-2xl">
@@ -138,7 +138,7 @@ export function AccessPass() {
               <div className="pass-light absolute -inset-1/2" />
             </div>
 
-            <div className="pass-ink relative [transform:translateZ(12px)] p-6">
+            <div className="pass-ink relative transform-[translateZ(12px)] p-6">
               <div className="flex items-center justify-between">
                 <Chip />
                 <span className="font-mono text-xs text-faint">hofmannandreas.com</span>

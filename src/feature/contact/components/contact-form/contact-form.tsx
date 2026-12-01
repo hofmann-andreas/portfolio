@@ -17,7 +17,7 @@ export function ContactForm() {
     register,
     formState: { errors },
   } = useForm<ContactFormData>({
-    defaultValues: { email: "", name: "", message: "" },
+    defaultValues: { email: "", name: "", message: "", website: "" },
     mode: "onBlur",
   });
 
@@ -84,6 +84,18 @@ export function ContactForm() {
             rows={5}
             error={errors.message?.message}
             {...register("message", messageValidation)}
+          />
+        </div>
+
+        {/* Honeypot: off-screen and skipped by keyboard and screen readers, so only bots fill it in. */}
+        <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
+          <label htmlFor="website">Website</label>
+          <input
+            type="text"
+            id="website"
+            tabIndex={-1}
+            autoComplete="off"
+            {...register("website")}
           />
         </div>
 

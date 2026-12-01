@@ -14,7 +14,7 @@ export function HeroSection() {
             Hofmann
           </h1>
 
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-136 text-lg leading-relaxed text-muted-foreground">
             I build{" "}
             <a
               href="https://www.interdiscount.ch"

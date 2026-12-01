@@ -196,7 +196,7 @@ function ProjectMedia({
             sizes={sizes}
             quality={90}
             className={
-              image.fit === "cover" ? "object-cover object-left-top" : "object-contain p-3"
+              image.fit === "cover" ? "object-cover object-top-left" : "object-contain p-3"
             }
           />
         </div>
@@ -242,7 +242,7 @@ function ProjectRow({ item }: { item: RealProject }) {
       <ProjectMedia
         item={item}
         sizes="(min-width: 1152px) 640px, (min-width: 768px) 58vw, 100vw"
-        className="aspect-[16/10] border-t border-border md:col-span-7 md:aspect-auto md:min-h-[360px] md:border-t-0 md:border-l"
+        className="aspect-16/10 border-t border-border md:col-span-7 md:aspect-auto md:min-h-90 md:border-t-0 md:border-l"
       />
     </article>
   );
@@ -271,7 +271,7 @@ function ProjectGrid() {
 }
 
 export function ProjectsSection() {
-  const hasProjects = projects && projects.length > 0;
+  const hasProjects = projects.length > 0;
 
   return (
     <Section id="projects" title="Projects" meta={`${realProjects.length} projects`}>

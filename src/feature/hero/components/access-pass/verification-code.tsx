@@ -57,7 +57,7 @@ export function VerificationCode() {
         <span>2FA code</span>
         <span>Renews every 30s</span>
       </p>
-      <p className="mt-2 flex font-mono text-[32px] leading-[1.25] text-foreground tabular-nums">
+      <p className="mt-2 flex font-mono text-[32px] leading-tight text-foreground tabular-nums">
         {code.split("").map((digit, index) => (
           <Fragment key={index}>
             {index === 3 && <span className="w-4" />}
