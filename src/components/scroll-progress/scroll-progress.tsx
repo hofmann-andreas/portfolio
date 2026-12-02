@@ -16,9 +16,13 @@ export function ScrollProgress() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update, { passive: true });
+    // The page also changes height without a scroll (More projects, the tech-stack swap).
+    const resize = new ResizeObserver(update);
+    resize.observe(document.body);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      resize.disconnect();
     };
   }, []);
 

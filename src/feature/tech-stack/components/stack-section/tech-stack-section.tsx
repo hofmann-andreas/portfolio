@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { LayoutList, Share2 } from "lucide-react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import { Section } from "@/components/section/section";
 
@@ -54,6 +54,30 @@ function viewClasses(isActive: boolean) {
 
 export function TechStackSection() {
   const [view, setView] = useState<View>("rail");
+  const boxRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const graphRef = useRef<HTMLDivElement>(null);
+
+  // The box is height: auto except during a swap. A swap pins the current height (mid-way
+  // on a quick re-toggle, so it retargets) and animates to the shown view's height, then
+  // hands back to auto, so window resizes never lag.
+  const changeView = (next: View) => {
+    const box = boxRef.current;
+    if (next === view) return;
+    if (box && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      box.style.height = `${box.offsetHeight}px`;
+    }
+    setView(next);
+  };
+
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const shown = (view === "rail" ? railRef : graphRef).current;
+    if (!box || !shown || !box.style.height) return;
+    // Reading offsetHeight also commits the pinned height, so the change below transitions.
+    const target = shown.offsetHeight;
+    box.style.height = Math.abs(target - box.offsetHeight) < 1 ? "" : `${target}px`;
+  }, [view]);
 
   return (
     <Section
@@ -62,7 +86,7 @@ export function TechStackSection() {
       meta={`${total} technologies`}
       adornment={
         <span className="hidden md:block">
-          <ViewToggle view={view} onChange={setView} />
+          <ViewToggle view={view} onChange={changeView} />
         </span>
       }
     >
@@ -70,12 +94,24 @@ export function TechStackSection() {
       <div className="md:hidden">
         <SkillRail />
       </div>
-      {/* Desktop: list and graph stay mounted and crossfade in place */}
-      <div className="relative hidden overflow-clip md:block">
-        <div inert={view !== "rail"} className={viewClasses(view === "rail")}>
+      {/* Desktop: list and graph stay mounted and crossfade in place while the box resizes */}
+      <div
+        ref={boxRef}
+        onTransitionEnd={(e) => {
+          if (e.target === e.currentTarget && e.propertyName === "height") {
+            e.currentTarget.style.height = "";
+          }
+        }}
+        className="relative hidden overflow-clip transition-[height] duration-200 ease-out motion-reduce:transition-none md:block"
+      >
+        <div ref={railRef} inert={view !== "rail"} className={viewClasses(view === "rail")}>
           <SkillRail />
         </div>
-        <div inert={view !== "constellation"} className={viewClasses(view === "constellation")}>
+        <div
+          ref={graphRef}
+          inert={view !== "constellation"}
+          className={viewClasses(view === "constellation")}
+        >
           <Constellation />
         </div>
       </div>
