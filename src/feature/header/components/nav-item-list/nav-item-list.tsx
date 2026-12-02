@@ -60,7 +60,7 @@ export function NavItemList({
                 : "flex h-8 items-center px-3 text-sm",
               isActive
                 ? "text-foreground md:bg-raised"
-                : "text-muted-foreground hover:text-foreground"
+                : "text-muted-foreground hover:text-foreground active:text-foreground"
             )}
           >
             {navItem.label}

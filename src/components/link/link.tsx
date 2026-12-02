@@ -19,7 +19,7 @@ export function Link(props: LinkProps) {
       {...externalProps}
       {...rest}
       className={clsx(
-        "flex items-center gap-2 rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 focus-visible:ring-offset-app focus-visible:outline-none",
+        "flex items-center gap-2 rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 focus-visible:ring-offset-app focus-visible:outline-none active:text-foreground",
         className
       )}
     >

@@ -1,5 +1,6 @@
 "use client";
 
+import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
 import { ReactNode, useId, useState } from "react";
 
@@ -17,8 +18,21 @@ export function MoreProjects({ count, children }: MoreProjectsProps) {
 
   return (
     <>
-      <div id={id} hidden={!isOpen} className="animate-rise-in">
-        {children}
+      {/*
+        Always laid out so the height can animate: a one-row grid that goes 0fr ↔ 1fr.
+        -mt-8 cancels the parent's gap-8 while this is 0px tall; pt-8 inside restores it.
+      */}
+      <div
+        id={id}
+        inert={!isOpen}
+        className={clsx(
+          "-mt-8 grid transition-[grid-template-rows,opacity,visibility] duration-250 ease-out motion-reduce:transition-[opacity,visibility]",
+          isOpen ? "grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="pt-8">{children}</div>
+        </div>
       </div>
       <div>
         <Button

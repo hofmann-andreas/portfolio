@@ -51,8 +51,9 @@ export function BackToTop() {
       <div ref={sentinelRef} className="absolute top-[100vh]" />
       <button
         onClick={scrollToTop}
+        inert={!visible}
         aria-label="Back to top"
-        className={`group fixed right-6 bottom-6 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition-[opacity,transform,background-color] duration-300 ease-out hover:bg-raised focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none md:right-8 md:bottom-8 ${
+        className={`group fixed right-6 bottom-6 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition-[opacity,translate,scale,background-color] duration-[300ms,300ms,150ms,150ms] ease-out hover:bg-raised focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none active:bg-raised motion-safe:active:scale-[0.95] motion-reduce:translate-y-0 md:right-8 md:bottom-8 ${
           visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
@@ -78,7 +79,7 @@ export function BackToTop() {
         </svg>
 
         <ArrowUp
-          className="relative h-4 w-4 text-muted-foreground transition-colors duration-150 group-hover:text-foreground"
+          className="relative h-4 w-4 text-muted-foreground transition-colors duration-150 group-hover:text-foreground group-active:text-foreground"
           strokeWidth={1.5}
         />
       </button>

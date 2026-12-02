@@ -246,6 +246,23 @@ html {
     background: color-mix(in srgb, var(--color-primary-ink) 28%, transparent);
   }
 
+  /*
+    Touch: taps fire without waiting for a double-tap zoom, and a long press on a
+    control doesn't select its label. Preflight already clears the tap highlight.
+  */
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* The theme-toggle freeze (theme-toggle.tsx) repeats this transition; keep both in sync. */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus {

@@ -26,7 +26,7 @@ export function ScrollProgress() {
     <div
       ref={barRef}
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-60 h-px origin-left scale-x-0 bg-foreground/40"
+      className="fixed inset-x-0 top-0 z-60 h-px origin-left transform-[scaleX(0)] bg-foreground/40"
     />
   );
 }
