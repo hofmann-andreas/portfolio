@@ -21,7 +21,7 @@ interface ButtonVariantClassesProps {
 }
 
 const solid =
-  "inline-flex h-11 gap-2 rounded-lg px-5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-11 gap-2 rounded-lg px-5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60";
 
 export function getButtonVariantClasses({ variant }: ButtonVariantClassesProps) {
   const buttonVariants: Record<ButtonVariant, string> = {

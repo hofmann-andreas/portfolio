@@ -8,6 +8,7 @@ import { Person, WebPage, WebSite } from "schema-dts";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { socialMetadata } from "@/config/metadata";
 import { GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/config/site";
+import { THEME_COLORS } from "@/config/theme";
 
 // Font variables live on <html> so `:root` can resolve --font-sans and --font-mono.
 const geistSans = Geist({
@@ -86,9 +87,14 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/*
+          The script sets the theme class and adds the one theme-color meta, so the
+          browser chrome matches the stored theme on first paint. React doesn't render
+          that meta: it would re-add its own copy on hydration once the script changed it.
+        */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.classList.toggle('dark',t!=='light');})()`,
+            __html: `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}var d=t!=='light';document.documentElement.classList.toggle('dark',d);var m=document.createElement('meta');m.name='theme-color';m.content=d?'${THEME_COLORS.dark}':'${THEME_COLORS.light}';document.head.appendChild(m);})()`,
           }}
         />
         <JsonLd id="schema-graph" data={jsonLdGraph} />

@@ -18,7 +18,7 @@ export function FormInput(props: FormInputProps) {
         aria-invalid={error ? true : undefined}
         aria-describedby={error && rest.id ? `${rest.id}-error` : undefined}
         className={clsx(
-          "h-11 w-full resize-none rounded-lg border bg-card px-3 text-[15px] text-foreground transition-colors duration-150 placeholder:text-faint focus:ring-2 focus:outline-none dark:bg-raised",
+          "h-11 w-full resize-none rounded-lg border bg-card px-3 text-[16px] text-foreground transition-colors duration-150 placeholder:text-faint focus:ring-2 focus:outline-none dark:bg-raised",
           {
             "border-destructive focus:ring-destructive/40": error,
             "border-border-strong focus:border-primary-ink focus:ring-primary-ink/40": !error,

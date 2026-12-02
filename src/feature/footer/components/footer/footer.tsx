@@ -35,7 +35,7 @@ export function Footer() {
                 href={href}
                 shouldOpenInNewWindow={!href.startsWith("mailto")}
                 aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-faint transition-colors duration-150 hover:bg-raised hover:text-foreground"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-faint transition-colors duration-150 hover:bg-raised hover:text-foreground active:bg-raised active:text-foreground"
               >
                 <Icon icon={icon} size={18} strokeWidth={1.5} />
               </Link>

@@ -38,7 +38,7 @@ export function ContactForm() {
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-5">
         {isSuccess && (
           <div
-            className="flex items-start gap-3 rounded-lg border border-border bg-card p-4"
+            className="flex animate-rise-in items-start gap-3 rounded-lg border border-border bg-card p-4"
             role="status"
             aria-live="polite"
           >
@@ -54,7 +54,7 @@ export function ContactForm() {
 
         {hasError && (
           <div
-            className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-card p-4"
+            className="flex animate-rise-in items-start gap-3 rounded-lg border border-destructive/30 bg-card p-4"
             role="alert"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" strokeWidth={1.5} />
@@ -68,6 +68,8 @@ export function ContactForm() {
           type="text"
           id="name"
           label="Name"
+          autoComplete="name"
+          autoCapitalize="words"
           error={errors.name?.message}
           {...register("name", nameValidation)}
         />
@@ -75,6 +77,7 @@ export function ContactForm() {
           type="email"
           id="email"
           label="Email"
+          autoComplete="email"
           placeholder="you@example.com"
           error={errors.email?.message}
           {...register("email", emailValidation)}

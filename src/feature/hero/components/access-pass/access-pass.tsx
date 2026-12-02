@@ -7,6 +7,9 @@ import { VerificationCode } from "./verification-code";
 
 const clamp = (value: number) => Math.max(-1, Math.min(1, value));
 
+/** One 60 Hz frame. The tilt is tuned per 60 Hz frame and scaled to the real frame time. */
+const FRAME_MS = 1000 / 60;
+
 /** A steel contact chip drawn in code, so the card reads as a pass at a glance. */
 function Chip() {
   return (
@@ -77,16 +80,28 @@ export function AccessPass() {
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
     let frame = 0;
+    let last = 0;
 
-    const tick = () => {
-      current.x += (target.x - current.x) * 0.1;
-      current.y += (target.y - current.y) * 0.1;
+    const tick = (now: number) => {
+      // Close 10% of the gap per 60 Hz frame, whatever the display's refresh rate.
+      // A stall (tab switch) counts as at most ~4 frames, so the pass never jumps.
+      const dt = last ? Math.min(now - last, 64) : FRAME_MS;
+      last = now;
+      const k = 1 - 0.9 ** (dt / FRAME_MS);
+
+      current.x += (target.x - current.x) * k;
+      current.y += (target.y - current.y) * k;
       tilt.style.setProperty("--pass-x", current.x.toFixed(4));
       tilt.style.setProperty("--pass-y", current.y.toFixed(4));
 
       const settled =
         Math.abs(target.x - current.x) < 0.001 && Math.abs(target.y - current.y) < 0.001;
-      frame = settled ? 0 : requestAnimationFrame(tick);
+      if (settled) {
+        frame = 0;
+        last = 0;
+      } else {
+        frame = requestAnimationFrame(tick);
+      }
     };
 
     const request = () => {

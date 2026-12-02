@@ -26,7 +26,7 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
           onClick={() => onChange(id)}
           aria-pressed={view === id}
           className={clsx(
-            "flex h-8 cursor-pointer items-center gap-2 rounded-lg px-3 text-[13px] transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none",
+            "flex h-8 cursor-pointer items-center gap-2 rounded-lg px-3 text-[13px] transition-[color,background-color,scale] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none motion-safe:active:scale-[0.97]",
             view === id
               ? "bg-raised text-foreground"
               : "text-muted-foreground hover:text-foreground"
@@ -41,6 +41,16 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
 }
 
 const total = techStack.reduce((sum, { technologies }) => sum + technologies.length, 0);
+
+/** The shown view sets the height; the other leaves the flow and fades out on top of it. */
+function viewClasses(isActive: boolean) {
+  return clsx(
+    "transition-[opacity,visibility] ease-out",
+    isActive
+      ? "opacity-100 duration-200"
+      : "pointer-events-none invisible absolute inset-x-0 top-0 opacity-0 duration-150"
+  );
+}
 
 export function TechStackSection() {
   const [view, setView] = useState<View>("rail");
@@ -60,9 +70,14 @@ export function TechStackSection() {
       <div className="md:hidden">
         <SkillRail />
       </div>
-      {/* Desktop: toggle between list and graph */}
-      <div key={view} className="hidden animate-rise-in md:block">
-        {view === "rail" ? <SkillRail /> : <Constellation />}
+      {/* Desktop: list and graph stay mounted and crossfade in place */}
+      <div className="relative hidden overflow-clip md:block">
+        <div inert={view !== "rail"} className={viewClasses(view === "rail")}>
+          <SkillRail />
+        </div>
+        <div inert={view !== "constellation"} className={viewClasses(view === "constellation")}>
+          <Constellation />
+        </div>
       </div>
     </Section>
   );
