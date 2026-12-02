@@ -1,5 +1,7 @@
 import { MetadataRoute } from "next";
 
+import { SITE_URL } from "@/config/site";
+
 export default function Robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -8,6 +10,6 @@ export default function Robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://hofmannandreas.com/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

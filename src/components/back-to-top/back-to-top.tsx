@@ -3,13 +3,13 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { HEADER_HEIGHT, SECTION_IDS } from "@/config/sections";
+import { scrollToTop } from "@/utils/scroll-to-section/scroll-to-section";
+
 const SIZE = 44;
 const STROKE = 1.5;
 const RADIUS = SIZE / 2 - STROKE / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-
-const SECTION_IDS = ["about", "experience", "stack", "projects", "contact"];
-const HEADER_OFFSET = 64;
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -29,7 +29,7 @@ export function BackToTop() {
 
     const onScroll = () => {
       const count = els.filter(
-        (el) => el && el.getBoundingClientRect().top <= HEADER_OFFSET
+        (el) => el && el.getBoundingClientRect().top <= HEADER_HEIGHT
       ).length;
       setCompletedSections(count);
     };
@@ -50,7 +50,7 @@ export function BackToTop() {
     <>
       <div ref={sentinelRef} className="absolute top-[100vh]" />
       <button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={scrollToTop}
         aria-label="Back to top"
         className={`group fixed right-6 bottom-6 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition-[opacity,transform,background-color] duration-300 ease-out hover:bg-raised focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none md:right-8 md:bottom-8 ${
           visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"

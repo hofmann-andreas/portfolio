@@ -7,7 +7,6 @@ import { ButtonVariant, getButtonBaseClassnames, getButtonVariantClasses } from 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   isFullWidth?: boolean;
-  hasMinWidthFromMD?: boolean;
   isLoading?: boolean;
 }
 
@@ -17,12 +16,11 @@ export function Button(props: ButtonProps) {
     variant = "primary",
     className,
     isFullWidth,
-    hasMinWidthFromMD,
     isLoading,
     disabled,
     ...rest
   } = props;
-  const baseClassnames = getButtonBaseClassnames({ isFullWidth, hasMinWidthFromMD });
+  const baseClassnames = getButtonBaseClassnames({ isFullWidth });
   const variantClassnames = getButtonVariantClasses({ variant });
 
   return (

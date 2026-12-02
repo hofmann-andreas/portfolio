@@ -23,7 +23,7 @@ const sections = [
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center px-6 md:px-8">
+    <main className="flex min-h-screen items-center px-6 md:px-8">
       <div className="mx-auto w-full max-w-xl">
         <p className="font-mono text-xs text-faint">Error 404</p>
         <h1 className="mt-4 text-[44px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]">
@@ -52,6 +52,6 @@ export default function NotFound() {
           </ul>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

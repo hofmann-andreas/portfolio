@@ -24,7 +24,6 @@ export function FormFieldWrapper(props: FormFieldWrapperProps) {
             id={id ? `${id}-error` : undefined}
             className="flex items-center gap-2 text-sm text-destructive"
             role="alert"
-            aria-live="polite"
           >
             <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             {error}

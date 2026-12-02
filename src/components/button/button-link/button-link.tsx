@@ -1,27 +1,45 @@
 import clsx from "clsx";
+import NextLink, { LinkProps as NextLinkProps } from "next/link";
+import { AnchorHTMLAttributes } from "react";
 
-import { Link, LinkProps } from "@/components/link/link";
+import { ButtonVariant, getButtonBaseClassnames, getButtonVariantClasses } from "../utils";
 
-import { ButtonProps } from "../button/button";
-import { getButtonBaseClassnames, getButtonVariantClasses } from "../utils";
+interface ButtonLinkProps
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof NextLinkProps>, NextLinkProps {
+  variant?: ButtonVariant;
+  isFullWidth?: boolean;
+  shouldOpenInNewWindow?: boolean;
+}
 
-type ButtonLinkProps = ButtonProps & LinkProps;
-
+/**
+ * A link that looks like a button. It renders next/link itself rather than the styled
+ * Link component, whose text colours would override the button's on hover.
+ */
 export function ButtonLink(props: ButtonLinkProps) {
   const {
     children,
     variant = "primary",
     className,
     isFullWidth,
-    hasMinWidthFromMD,
+    shouldOpenInNewWindow,
     ...rest
   } = props;
-  const baseClassnames = getButtonBaseClassnames({ isFullWidth, hasMinWidthFromMD });
-  const variantClassnames = getButtonVariantClasses({ variant });
+
+  const externalProps = shouldOpenInNewWindow
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
 
   return (
-    <Link className={clsx(baseClassnames, variantClassnames, className)} {...rest}>
+    <NextLink
+      {...externalProps}
+      {...rest}
+      className={clsx(
+        getButtonBaseClassnames({ isFullWidth }),
+        getButtonVariantClasses({ variant }),
+        className
+      )}
+    >
       {children}
-    </Link>
+    </NextLink>
   );
 }

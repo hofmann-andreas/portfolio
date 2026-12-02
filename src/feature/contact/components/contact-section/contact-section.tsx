@@ -2,6 +2,7 @@ import { Mail, MapPin } from "lucide-react";
 
 import { Icon } from "@/components/icon/icon";
 import { Section } from "@/components/section/section";
+import { CONTACT_EMAIL, displayUrl, GITHUB_URL, LINKEDIN_URL } from "@/config/site";
 
 import { ContactData } from "../../types/contact";
 import { ContactForm } from "../contact-form/contact-form";
@@ -12,22 +13,22 @@ const contactMethods: Array<ContactData> = [
     icon: <Icon icon={Mail} size={18} strokeWidth={1.5} />,
     label: "Email",
     ariaLabel: "Send email",
-    text: "contact@hofmannandreas.com",
-    href: "mailto:contact@hofmannandreas.com",
+    text: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
   },
   {
     icon: <Icon icon="github" size={18} />,
     label: "GitHub",
     ariaLabel: "View GitHub profile",
-    text: "github.com/hofmann-andreas",
-    href: "https://github.com/hofmann-andreas",
+    text: displayUrl(GITHUB_URL),
+    href: GITHUB_URL,
   },
   {
     icon: <Icon icon="linkedin" size={18} />,
     label: "LinkedIn",
     ariaLabel: "View LinkedIn profile",
-    text: "linkedin.com/in/hofmann-andreas",
-    href: "https://www.linkedin.com/in/hofmann-andreas",
+    text: displayUrl(LINKEDIN_URL),
+    href: LINKEDIN_URL,
   },
   {
     icon: <Icon icon={MapPin} size={18} strokeWidth={1.5} />,

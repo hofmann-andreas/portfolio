@@ -6,6 +6,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { Button } from "@/components/button/button/button";
 import { FormInput } from "@/components/form-input/form-input";
 import { FormTextArea } from "@/components/form-text-area/form-text-area";
+import { CONTACT_EMAIL } from "@/config/site";
 import {
   emailValidation,
   messageValidation,
@@ -55,12 +56,10 @@ export function ContactForm() {
           <div
             className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-card p-4"
             role="alert"
-            aria-live="polite"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" strokeWidth={1.5} />
             <p className="text-sm text-foreground">
-              The message didn&apos;t go through. Try again, or email me at
-              contact@hofmannandreas.com.
+              The message didn&apos;t go through. Try again, or email me at {CONTACT_EMAIL}.
             </p>
           </div>
         )}

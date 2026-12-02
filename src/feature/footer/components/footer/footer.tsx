@@ -2,6 +2,7 @@ import { Mail } from "lucide-react";
 
 import { Icon } from "@/components/icon/icon";
 import { Link } from "@/components/link/link";
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/config/site";
 
 export function Footer() {
   return (
@@ -18,16 +19,16 @@ export function Footer() {
           <div className="flex items-center gap-1">
             {[
               {
-                href: "https://github.com/hofmann-andreas",
+                href: GITHUB_URL,
                 icon: "github" as const,
                 label: "View profile on GitHub",
               },
               {
-                href: "https://www.linkedin.com/in/hofmann-andreas",
+                href: LINKEDIN_URL,
                 icon: "linkedin" as const,
                 label: "View profile on LinkedIn",
               },
-              { href: "mailto:contact@hofmannandreas.com", icon: Mail, label: "Send email" },
+              { href: `mailto:${CONTACT_EMAIL}`, icon: Mail, label: "Send email" },
             ].map(({ href, icon, label }) => (
               <Link
                 key={label}

@@ -5,6 +5,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Person, WebPage, WebSite } from "schema-dts";
 
+import { JsonLd } from "@/components/json-ld/json-ld";
+import { socialMetadata } from "@/config/metadata";
+import { GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/config/site";
+
 // Font variables live on <html> so `:root` can resolve --font-sans and --font-mono.
 const geistSans = Geist({
   subsets: ["latin"],
@@ -18,50 +22,32 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-import { JsonLd } from "@/components/json-ld/json-ld";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hofmannandreas.com/"),
-  title: "Andreas Hofmann – Software Developer",
-  description:
-    "Software Developer based in Switzerland, specializing in Next.js, TypeScript, and modern web applications. Currently working on large-scale e-commerce platforms at Interdiscount.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   authors: [{ name: "Andreas Hofmann" }],
-  openGraph: {
-    title: "Andreas Hofmann – Software Developer",
-    description:
-      "Software Developer based in Switzerland, specializing in Next.js, TypeScript, and modern web applications. Currently working on large-scale e-commerce platforms at Interdiscount.",
-    url: "https://hofmannandreas.com",
-    siteName: "Andreas Hofmann Portfolio",
-    locale: "en_CH",
-    type: "website",
-    images: ["https://hofmannandreas.com/next-assets/icons/og.png"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Andreas Hofmann – Software Developer",
-    description:
-      "Software Developer based in Switzerland, specializing in Next.js, TypeScript, and modern web applications. Currently working on large-scale e-commerce platforms at Interdiscount.",
-    images: ["https://hofmannandreas.com/next-assets/icons/og.png"],
-  },
+  // The fallback for pages without their own cards, such as the 404 page.
+  ...socialMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" }),
 };
 
 const websiteJsonLd: WebSite = {
   "@type": "WebSite",
-  "@id": "https://hofmannandreas.com/#website",
+  "@id": `${SITE_URL}/#website`,
   name: "Andreas Hofmann – Portfolio",
-  url: "https://hofmannandreas.com",
+  url: SITE_URL,
   publisher: {
-    "@id": "https://hofmannandreas.com/#person",
+    "@id": `${SITE_URL}/#person`,
   },
 };
 
 const personJsonLd: Person = {
   "@type": "Person",
-  "@id": "https://hofmannandreas.com/#person",
+  "@id": `${SITE_URL}/#person`,
   name: "Andreas Hofmann",
   jobTitle: "Software Developer",
-  url: "https://hofmannandreas.com",
-  sameAs: ["https://github.com/hofmann-andreas", "https://www.linkedin.com/in/hofmann-andreas"],
+  url: SITE_URL,
+  sameAs: [GITHUB_URL, LINKEDIN_URL],
   worksFor: {
     "@type": "Organization",
     name: "Interdiscount",
@@ -70,14 +56,14 @@ const personJsonLd: Person = {
 
 const homePageJsonLd: WebPage = {
   "@type": "WebPage",
-  "@id": "https://hofmannandreas.com/#homepage",
-  url: "https://hofmannandreas.com",
-  name: "Andreas Hofmann – Software Developer",
+  "@id": `${SITE_URL}/#homepage`,
+  url: SITE_URL,
+  name: SITE_TITLE,
   isPartOf: {
-    "@id": "https://hofmannandreas.com/#website",
+    "@id": `${SITE_URL}/#website`,
   },
   about: {
-    "@id": "https://hofmannandreas.com/#person",
+    "@id": `${SITE_URL}/#person`,
   },
 };
 

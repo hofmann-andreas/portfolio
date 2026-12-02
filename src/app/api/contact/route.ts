@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+import { CONTACT_EMAIL } from "@/config/site";
 import {
   EMAIL_PATTERN,
   MESSAGE_LENGTH,
@@ -10,8 +11,6 @@ import {
 
 // nodemailer needs Node's net/tls modules, which the Edge runtime doesn't have.
 export const runtime = "nodejs";
-
-const CONTACT_ADDRESS = "contact@hofmannandreas.com";
 
 interface ContactFields {
   name: string;
@@ -94,13 +93,13 @@ export async function POST(request: Request) {
     host: "smtp.porkbun.com",
     port: 465,
     secure: true,
-    auth: { user: CONTACT_ADDRESS, pass: process.env.SMTP_PASSWORD },
+    auth: { user: CONTACT_EMAIL, pass: process.env.SMTP_PASSWORD },
   });
 
   try {
     await transporter.sendMail({
-      from: { name: "Portfolio contact form", address: CONTACT_ADDRESS },
-      to: CONTACT_ADDRESS,
+      from: { name: "Portfolio contact form", address: CONTACT_EMAIL },
+      to: CONTACT_EMAIL,
       replyTo: { name: fields.name, address: fields.email },
       subject: `Portfolio contact: ${fields.name}`,
       text: `Name: ${fields.name}\nEmail: ${fields.email}\n\n${fields.message}`,

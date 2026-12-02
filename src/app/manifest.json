@@ -3,8 +3,8 @@
   "short_name": "A. Hofmann",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#1a222f",
-  "background_color": "#1a222f",
+  "theme_color": "#0b0d14",
+  "background_color": "#0b0d14",
   "icons": [
     {
       "src": "/next-assets/icons/web-app-manifest-192x192.png",

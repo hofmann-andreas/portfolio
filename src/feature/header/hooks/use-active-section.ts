@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const HEADER_HEIGHT = 64;
+import { HEADER_HEIGHT } from "@/config/sections";
 
 export function useActiveSection(sectionIds: Array<string>) {
   const [activeId, setActiveId] = useState<string>("");

@@ -1,35 +1,9 @@
-export const techStack = [
-  {
-    category: "Frontend",
-    series: "frontend",
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "Tailwind CSS",
-      "SWR",
-      "HTML",
-      "CSS",
-    ],
-  },
-  {
-    category: "Backend",
-    series: "backend",
-    technologies: ["Node.js", "Express.js", "Sequelize", "MySQL"],
-  },
-  {
-    category: "Tooling",
-    series: "tooling",
-    technologies: ["Git", "ArgoCD", "Vercel", "Playwright", "Jest", "Firebase"],
-  },
-] as const;
-
 export const NODE_W = 72;
 export const NODE_H = 22;
 export const NODE_R = 5;
 export const HUB_R = 30;
 
+/** The graph view: one hub per category, each technology placed around it. */
 export const hubs = [
   {
     label: "Frontend",
@@ -75,7 +49,14 @@ export const hubs = [
   },
 ] as const;
 
-export type Series = (typeof techStack)[number]["series"];
+/** The same technologies as the graph, grouped for the list view. */
+export const techStack = hubs.map(({ label, series, nodes }) => ({
+  category: label,
+  series,
+  technologies: nodes.map((node) => node.label),
+}));
+
+export type Series = (typeof hubs)[number]["series"];
 
 /**
  * One colour per category, used where colour is what tells the groups apart: the
