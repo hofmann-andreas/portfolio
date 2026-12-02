@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/fade-in/fade-in";
 import { Section } from "@/components/section/section";
 
 import { experiences } from "../../data/experiences";
@@ -11,12 +12,21 @@ const earliest = experiences.reduce(
 
 export function ExperienceSection() {
   return (
-    <Section id="experience" title="Experience" meta={`${formatYearMonth(earliest)} – present`}>
-      <div className="border-b border-border">
-        {experiences.map((experience) => (
-          <Experience key={experience.id} experience={experience} />
-        ))}
-      </div>
+    <Section
+      id="experience"
+      title="Experience"
+      meta={`${formatYearMonth(earliest)} – present`}
+      revealItems
+    >
+      {/* Each entry fades in as it scrolls into view; the closing rule fades with the last one. */}
+      {experiences.map((experience, index) => (
+        <FadeIn
+          key={experience.id}
+          className={index === experiences.length - 1 ? "border-b border-border" : undefined}
+        >
+          <Experience experience={experience} />
+        </FadeIn>
+      ))}
     </Section>
   );
 }

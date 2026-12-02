@@ -31,7 +31,9 @@ export function FadeIn({ children, className }: FadeInProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" }
+      // Start as soon as the block touches the viewport edge, so the fade begins as it
+      // appears instead of popping in a little way up the screen.
+      { threshold: 0 }
     );
 
     observer.observe(el);
@@ -42,8 +44,8 @@ export function FadeIn({ children, className }: FadeInProps) {
     <div
       ref={ref}
       className={clsx(
-        "transition-[opacity,translate] duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
-        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
+        "transition-opacity duration-700 ease-out motion-reduce:opacity-100 motion-reduce:transition-none",
+        visible ? "opacity-100" : "opacity-0",
         className
       )}
     >

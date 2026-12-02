@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/fade-in/fade-in";
 import { Section } from "@/components/section/section";
 
 import { projects } from "../../data/projects";
@@ -10,8 +11,12 @@ function ProjectGrid() {
 
   return (
     <div className="flex flex-col gap-8">
+      {/* Each card fades in as it scrolls into view. The cards inside MoreProjects don't:
+          opening the disclosure is their entrance. */}
       {highlighted.map((item) => (
-        <ProjectRow key={item.title} item={item} />
+        <FadeIn key={item.title}>
+          <ProjectRow item={item} />
+        </FadeIn>
       ))}
       {more.length > 0 && (
         <MoreProjects count={more.length}>
@@ -28,7 +33,7 @@ function ProjectGrid() {
 
 export function ProjectsSection() {
   return (
-    <Section id="projects" title="Projects" meta={`${projects.length} projects`}>
+    <Section id="projects" title="Projects" meta={`${projects.length} projects`} revealItems>
       <ProjectGrid />
     </Section>
   );
