@@ -49,7 +49,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-foreground"
+      className="text-foreground underline decoration-border-strong underline-offset-4 transition-colors duration-150 ease-out hover:decoration-foreground"
     >
       {children}
     </a>
@@ -59,7 +59,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 const Mail = () => (
   <a
     href={`mailto:${CONTACT_EMAIL}`}
-    className="text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-foreground"
+    className="text-foreground underline decoration-border-strong underline-offset-4 transition-colors duration-150 ease-out hover:decoration-foreground"
   >
     {CONTACT_EMAIL}
   </a>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
         <div className="mx-auto w-full max-w-2xl">
           <NextLink
             href="/"
-            className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="text-sm text-muted-foreground underline-offset-4 transition-colors duration-150 ease-out hover:text-foreground hover:underline"
           >
             ← Back to hofmannandreas.com
           </NextLink>

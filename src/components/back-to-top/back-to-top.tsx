@@ -36,10 +36,14 @@ export function BackToTop() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    // Sections also move without a scroll when content above them changes height.
+    const resize = new ResizeObserver(onScroll);
+    resize.observe(document.body);
     onScroll();
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      resize.disconnect();
     };
   }, []);
 
