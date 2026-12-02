@@ -2,6 +2,7 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,19 +17,17 @@
   "dependencies": {
     "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.84.0",
+    "lucide-react": "^1.85.0",
     "next": "^16.4.6",
     "nodemailer": "^10.6.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
-    "schema-dts": "^2.1.0",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^20.19.25",
+    "@types/node": "^26.6.11",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -40,7 +39,9 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.8.1"
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "schema-dts": "^2.1.0",
+    "typescript": "6.0.3"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs}": [

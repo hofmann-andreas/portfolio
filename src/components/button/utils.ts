@@ -1,22 +1,17 @@
 import clsx from "clsx";
 
-export const buttonVariants = ["primary", "secondary", "text"] as const;
+export const buttonVariants = ["primary", "secondary"] as const;
 export type ButtonVariant = (typeof buttonVariants)[number];
 
 interface ButtonBaseClassnamesProps {
   isFullWidth?: boolean;
-  hasMinWidthFromMD?: boolean;
 }
 
-export function getButtonBaseClassnames({
-  isFullWidth,
-  hasMinWidthFromMD,
-}: ButtonBaseClassnamesProps) {
+export function getButtonBaseClassnames({ isFullWidth }: ButtonBaseClassnamesProps) {
   return clsx(
     "cursor-pointer items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:ring-offset-2 focus-visible:ring-offset-app",
     {
       "w-full": isFullWidth,
-      "md:w-min": hasMinWidthFromMD,
     }
   );
 }
@@ -38,7 +33,6 @@ export function getButtonVariantClasses({ variant }: ButtonVariantClassesProps) 
       solid,
       "border border-border-strong bg-card text-foreground hover:border-foreground/30 hover:bg-raised"
     ),
-    text: "transition-colors duration-150 ease-out hover:text-foreground",
   };
 
   return buttonVariants[variant];

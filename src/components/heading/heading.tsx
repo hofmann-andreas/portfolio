@@ -1,17 +1,22 @@
 import clsx from "clsx";
 import { ReactNode } from "react";
 
+type HeadingLevel = "h2" | "h3";
+
 interface HeadingProps {
-  type: "h1" | "h2" | "h3" | "h4";
+  /** The look, and the element unless `as` says otherwise. */
+  type: HeadingLevel;
+  /** Renders a different element, so the outline stays in order whatever the look. */
+  as?: HeadingLevel;
   children: ReactNode;
   marginBottom?: "xs" | "sm" | "md" | "lg" | "xl";
   className?: string;
 }
 
 export function Heading(props: HeadingProps) {
-  const { children, type, marginBottom, className } = props;
+  const { children, type, as, marginBottom, className } = props;
 
-  const Component = type;
+  const Component = as ?? type;
 
   const margin = clsx({
     "mb-1": marginBottom === "xs",
@@ -22,10 +27,8 @@ export function Heading(props: HeadingProps) {
   });
 
   const font = clsx({
-    "text-4xl leading-tight font-medium tracking-[-0.02em]": type === "h1",
     "text-[28px] leading-tight font-medium tracking-[-0.01em] md:text-[32px]": type === "h2",
     "text-lg leading-snug font-medium": type === "h3",
-    "text-sm font-medium text-muted-foreground": type === "h4",
   });
 
   return <Component className={clsx(font, margin, className)}>{children}</Component>;

@@ -22,6 +22,10 @@ export const nameValidation = {
   },
   validate: {
     notOnlySpaces: (value: string) => value.trim().length > 0 || "Name cannot be only spaces",
+    // The API route trims before checking the length, so "A " must fail here too.
+    minLengthTrimmed: (value: string) =>
+      value.trim().length >= NAME_LENGTH.min ||
+      `Name must be at least ${NAME_LENGTH.min} characters`,
   },
 };
 

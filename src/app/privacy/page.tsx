@@ -3,24 +3,29 @@ import NextLink from "next/link";
 import { ReactNode } from "react";
 
 import { Heading } from "@/components/heading/heading";
+import { socialMetadata } from "@/config/metadata";
+import { CONTACT_EMAIL, SITE_URL } from "@/config/site";
 import { Footer } from "@/feature/footer/components/footer/footer";
 
+const TITLE = "Privacy Policy – Andreas Hofmann";
+const DESCRIPTION =
+  "What personal data hofmannandreas.com and invest.hofmannandreas.com process, why, who receives it and what rights you have.";
+
 export const metadata: Metadata = {
-  title: "Privacy Policy – Andreas Hofmann",
-  description:
-    "What personal data hofmannandreas.com and invest.hofmannandreas.com process, why, who receives it and what rights you have.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://hofmannandreas.com/privacy",
+    canonical: `${SITE_URL}/privacy`,
   },
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, path: "/privacy" }),
 };
 
 const LAST_UPDATED = "1 December 2026";
-const CONTACT_EMAIL = "contact@hofmannandreas.com";
 
 function Block({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-8 border-t border-border pt-8">
-      <Heading type="h3" marginBottom="md">
+      <Heading as="h2" type="h3" marginBottom="md">
         {title}
       </Heading>
       <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">{children}</div>

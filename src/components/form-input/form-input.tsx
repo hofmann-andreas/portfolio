@@ -15,6 +15,7 @@ export function FormInput(props: FormInputProps) {
     <FormFieldWrapper error={error} label={label} id={rest.id}>
       <input
         {...rest}
+        aria-invalid={error ? true : undefined}
         aria-describedby={error && rest.id ? `${rest.id}-error` : undefined}
         className={clsx(
           "h-11 w-full resize-none rounded-lg border bg-card px-3 text-[15px] text-foreground transition-colors duration-150 placeholder:text-faint focus:ring-2 focus:outline-none dark:bg-raised",
