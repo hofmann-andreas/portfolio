@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { ReactNode, useId, useState } from "react";
 
 import { Button } from "@/components/button/button/button";
+import { FadeIn } from "@/components/fade-in/fade-in";
 
 interface MoreProjectsProps {
   count: number;
@@ -34,7 +35,8 @@ export function MoreProjects({ count, children }: MoreProjectsProps) {
           <div className="pt-8">{children}</div>
         </div>
       </div>
-      <div>
+      {/* Fades in with the cards above it (the Projects section reveals per item). */}
+      <FadeIn>
         <Button
           variant="secondary"
           aria-expanded={isOpen}
@@ -48,7 +50,7 @@ export function MoreProjects({ count, children }: MoreProjectsProps) {
             aria-hidden="true"
           />
         </Button>
-      </div>
+      </FadeIn>
     </>
   );
 }
