@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import clsx from "clsx";
+import { type RefObject, useEffect, useRef, useState } from "react";
 
 import { FactSheet } from "../fact-sheet/fact-sheet";
 import { VerificationCode } from "./verification-code";
@@ -54,6 +55,41 @@ function SecurityPrint() {
 }
 
 /**
+ * True on 1x screens, where the pass is supersampled (see `.pass-supersample` in
+ * globals.css). While it is, the pass's height is mirrored into `--pass-h` on the
+ * stage, because the pass itself sits out of flow. Follows the window between screens.
+ */
+function useSupersample(
+  stageRef: RefObject<HTMLDivElement | null>,
+  turnRef: RefObject<HTMLDivElement | null>
+) {
+  const [supersample, setSupersample] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-resolution: 1.49dppx)");
+    const update = () => setSupersample(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const turn = turnRef.current;
+    if (!supersample || !stage || !turn) return;
+
+    // Sizes come in the pass's own zoomed pixels, which match its on-screen size.
+    const observer = new ResizeObserver(([entry]) => {
+      stage.style.setProperty("--pass-h", `${entry.borderBoxSize[0].blockSize}px`);
+    });
+    observer.observe(turn);
+    return () => observer.disconnect();
+  }, [supersample, stageRef, turnRef]);
+
+  return supersample;
+}
+
+/**
  * The hero's one moment: the fact sheet set on a cobalt access pass in 3D space.
  *
  * It turns in once on load and rests at a slight angle toward the text. With a fine
@@ -66,7 +102,9 @@ function SecurityPrint() {
  */
 export function AccessPass() {
   const stageRef = useRef<HTMLDivElement>(null);
+  const turnRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
+  const supersample = useSupersample(stageRef, turnRef);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -145,8 +183,14 @@ export function AccessPass() {
   return (
     // Opacity lives outside the 3D chain: an element below 1 opacity flattens its children.
     <div className="animate-pass-fade">
-      <div ref={stageRef} className="mx-auto w-full max-w-105 perspective-distant">
-        <div className="animate-pass-turn transform-3d">
+      <div
+        ref={stageRef}
+        className={clsx(
+          "mx-auto w-full max-w-105 perspective-distant",
+          supersample && "pass-supersample"
+        )}
+      >
+        <div ref={turnRef} className="pass-turn animate-pass-turn transform-3d">
           <div ref={tiltRef} className="pass-tilt relative transform-3d">
             <div aria-hidden="true" className="pass-face absolute inset-0 rounded-2xl">
               <SecurityPrint />

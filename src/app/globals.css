@@ -197,6 +197,29 @@
   }
 }
 
+/*
+  Supersampling for 1x screens (access-pass.tsx sets the class and --pass-h). The
+  browser draws a tilted layer as a bitmap and resamples it, which turns 1x text
+  soft. Zoom lays the pass out at twice the size, so the bitmap has 2x detail, and a
+  3D scale of 0.5 brings it back to the same geometry, depth included. It sits out of
+  flow, so the doubled box neither moves the layout nor adds overflow: --pass-h gives
+  the stage the pass's real height.
+*/
+.pass-supersample {
+  position: relative;
+  height: var(--pass-h);
+}
+
+.pass-supersample > .pass-turn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  zoom: 2;
+  translate: -50% -50%;
+  scale: 0.5 0.5 0.5;
+}
+
 .pass-face {
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 0.12);
