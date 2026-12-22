@@ -5,6 +5,7 @@ import { technologies } from "@/feature/tech-stack/data/tech-stack-data";
 
 import { ExperienceData } from "../../types/experience";
 import { formatPeriod } from "../../util/period";
+import { RoleScene } from "../role-scene/role-scene";
 
 const shownInTechStack = new Set(technologies.map(({ label }) => label));
 
@@ -34,11 +35,11 @@ export function Experience({ experience, isCovered }: ExperienceProps) {
       />
 
       <div className="relative grid gap-6 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
+        <div className="flex flex-col lg:col-span-5">
           <p className="font-mono text-xs leading-6 text-faint tabular-nums">
             {formatPeriod(experience)}
           </p>
-          <h3 className="mt-2 text-2xl leading-[1.15] font-medium tracking-[-0.02em] text-balance md:text-[32px]">
+          <h3 className="mt-2 text-2xl leading-[1.15] font-medium tracking-[-0.02em] text-balance md:text-[32px] md:max-lg:pr-56">
             {role}
           </h3>
           <p className="mt-3 text-muted-foreground">
@@ -55,9 +56,13 @@ export function Experience({ experience, isCovered }: ExperienceProps) {
               company
             )}
           </p>
+          <RoleScene
+            id={experience.id}
+            className="mt-6 h-32 w-full md:max-lg:absolute md:max-lg:top-0 md:max-lg:right-0 md:max-lg:mt-0 md:max-lg:w-auto lg:mt-auto lg:h-48"
+          />
         </div>
 
-        <div className="lg:col-span-7 lg:row-span-2 lg:pt-8">
+        <div className="lg:col-span-7 lg:pt-8">
           <p className="max-w-[60ch] leading-relaxed text-muted-foreground">{description}</p>
 
           {highlights && (
@@ -69,13 +74,11 @@ export function Experience({ experience, isCovered }: ExperienceProps) {
               ))}
             </ul>
           )}
-        </div>
 
-        {others.length > 0 && (
-          <p className="text-sm text-faint lg:col-span-5 lg:row-start-2 lg:self-end">
-            Also worked with {others.join(", ")}
-          </p>
-        )}
+          {others.length > 0 && (
+            <p className="mt-4 text-sm text-faint">Also worked with {others.join(", ")}</p>
+          )}
+        </div>
       </div>
     </article>
   );

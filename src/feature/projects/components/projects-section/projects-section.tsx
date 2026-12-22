@@ -4,6 +4,7 @@ import { Section } from "@/components/section/section";
 import { projects } from "../../data/projects";
 import { MoreProjects } from "../more-projects/more-projects";
 import { ProjectCard } from "../project-card/project-card";
+import { ProjectFeature } from "../project-feature/project-feature";
 import { ProjectLead } from "../project-lead/project-lead";
 
 function ProjectGrid() {
@@ -20,13 +21,11 @@ function ProjectGrid() {
           <ProjectLead item={lead} />
         </FadeIn>
       )}
-      <div className="grid gap-8 md:grid-cols-2">
-        {highlighted.map((item) => (
-          <FadeIn key={item.title}>
-            <ProjectCard item={item} />
-          </FadeIn>
-        ))}
-      </div>
+      {highlighted.map((item, index) => (
+        <FadeIn key={item.title}>
+          <ProjectFeature item={item} isFlipped={index % 2 === 0} />
+        </FadeIn>
+      ))}
       {more.length > 0 && (
         <MoreProjects count={more.length}>
           <div className="grid gap-8 md:grid-cols-2">

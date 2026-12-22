@@ -287,11 +287,21 @@
   Each bar is a box made of CSS faces. Its front sits at z = 0 and it extends back by
   --depth, so no face needs to know the bar's width.
 */
-.growth-ink {
+.panel-ink-light {
   --color-foreground: rgb(255 255 255 / 0.96);
-  --color-muted-foreground: rgb(255 255 255 / 0.76);
-  --color-faint: rgb(255 255 255 / 0.66);
+  --color-muted-foreground: rgb(255 255 255 / 0.8);
+  --color-faint: rgb(255 255 255 / 0.7);
   --color-border-strong: rgb(255 255 255 / 0.35);
+}
+
+.panel-ink-dark {
+  --color-foreground: rgb(12 30 22 / 0.95);
+  --color-muted-foreground: rgb(12 30 22 / 0.8);
+  --color-faint: rgb(12 30 22 / 0.72);
+  --color-border-strong: rgb(12 30 22 / 0.35);
+}
+
+.growth-ink {
   --color-primary-ink: #82dbb4;
   --color-positive: #82dbb4;
   background: #12302a;
@@ -633,7 +643,8 @@
 }
 
 .role-face {
-  overflow: hidden;
+  /* clip, not hidden: hidden would make the card the scroller its own scene follows. */
+  overflow: clip;
   border: 1px solid var(--color-border-strong);
   background: var(--color-card);
   box-shadow: 0 -12px 32px -16px rgb(0 0 0 / 0.35);
@@ -652,13 +663,84 @@
   }
 
   .role-card {
-    min-height: 33.5rem;
+    min-height: 34.5rem;
   }
 }
 
 @media (min-width: 64rem) and (min-height: 44rem) {
   .role-card {
     min-height: 29rem;
+  }
+}
+
+/* The model on each card: lit from the upper left, with one part in the accent colour. */
+.iso-scene {
+  --iso-top: color-mix(in srgb, var(--color-card) 82%, var(--color-foreground));
+  --iso-left: color-mix(in srgb, var(--color-card) 90%, var(--color-foreground));
+  --iso-right: color-mix(in srgb, var(--color-card) 95%, var(--color-foreground));
+  --iso-ink: var(--color-foreground);
+  overflow: visible;
+}
+
+.iso-lit {
+  --iso-top: #3f66dd;
+  --iso-left: #2a4fc4;
+  --iso-right: #1b3a9e;
+  --iso-ink: #ffffff;
+}
+
+.role-face-current .iso-scene,
+.contact-face .iso-scene {
+  --iso-top: #5c7be0;
+  --iso-left: #3d5fd0;
+  --iso-right: #2747ad;
+}
+
+.role-face-current .iso-lit,
+.contact-face .iso-lit {
+  --iso-top: #ffffff;
+  --iso-left: #e8edfb;
+  --iso-right: #b5c3ee;
+  --iso-ink: #1c3ea6;
+}
+
+.iso-top {
+  fill: var(--iso-top);
+}
+
+.iso-left {
+  fill: var(--iso-left);
+}
+
+.iso-right {
+  fill: var(--iso-right);
+}
+
+.iso-ink {
+  fill: var(--iso-ink);
+}
+
+@keyframes iso-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .iso-scene {
+      view-timeline: --scene block;
+    }
+
+    .iso-part {
+      animation: iso-drop ease-out both;
+      animation-timeline: --scene;
+      animation-range: entry calc(10% + var(--order) * 14%) entry calc(75% + var(--order) * 22%);
+    }
   }
 }
 
@@ -876,45 +958,65 @@
   }
 }
 
-/* Contact form: once a message is sent, the form turns over to the pass on its back. */
-.turn-card {
-  transform-style: preserve-3d;
-  transition: transform 700ms var(--ease-out);
+/* Contact panel: the letter lifts while someone writes and drops into the mailbox once sent. */
+.contact-face {
+  /* Not hidden: that would make this the scroller the scene's timeline follows. */
+  overflow: clip;
+  box-shadow: none;
 }
 
-.turn-card-turned,
-.turn-card-back {
-  transform: rotateY(180deg);
+.letter-slot {
+  fill: #14296f;
 }
 
-.turn-card-turned {
-  animation: card-lift 700ms ease-in-out;
+.letter-check {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
 }
 
-.turn-card-front,
-.turn-card-back {
-  backface-visibility: hidden;
+.letter {
+  transform: translateY(-14px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .turn-card {
-    transition: none;
-    animation: none;
+.contact-panel:has(form:focus-within) .letter {
+  transform: translateY(-30px);
+}
+
+.contact-panel:has(form[data-delivered]) .letter {
+  transform: translateY(64px);
+}
+
+.contact-panel:has(form[data-delivered]) .letter-check {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    transition: transform 700ms var(--ease-out);
+  }
+
+  /* A letter on its way in speeds up as it falls. */
+  .contact-panel:has(form[data-delivered]) .letter {
+    transition: transform 600ms ease-in;
+  }
+
+  .contact-panel:has(form[data-delivered]) .letter-check {
+    transition: stroke-dashoffset 400ms ease-out 600ms;
   }
 }
 
-@keyframes card-lift {
-  50% {
-    translate: 0 -20px;
-    scale: 1.04;
+/* Slower than the other scenes, so the letter still arrives once the mailbox is in full view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .letter-scene .iso-part {
+      animation-range: entry calc(10% + var(--order) * 30%) entry calc(100% + var(--order) * 40%);
+    }
   }
-}
-
-/* The form lies flat until it is a pass, then leans with the cursor like the hero's. */
-.pass-tilt.turn-tilt {
-  --pass-rest-x: 0deg;
-  --pass-rest-y: 0deg;
-  will-change: auto;
 }
 
 /* Project screenshots as slabs. The resting pose is the fallback without scroll timelines. */
@@ -944,13 +1046,20 @@
   box-shadow: 0 32px 48px -20px rgb(0 0 0 / 0.45);
 }
 
+/* The empty place a lifted part leaves behind. */
+.screen-slot {
+  position: absolute;
+  background: #e6e8ea;
+  box-shadow: inset 0 3px 10px rgb(0 0 0 / 0.16);
+}
+
 .screen-lift {
   position: absolute;
   overflow: hidden;
   border-radius: 6px;
   background: #ffffff;
   box-shadow: 0 20px 28px -8px rgb(0 0 0 / 0.35);
-  transform: translateZ(56px);
+  transform: translateZ(var(--lift, 30px));
 }
 
 @keyframes growth-turn {
@@ -962,6 +1071,35 @@
 @keyframes growth-rise {
   from {
     transform: scaleY(0);
+  }
+}
+
+@media (min-width: 40rem) {
+  .screen-lift {
+    --lift: 56px;
+  }
+}
+
+.sensor-digit,
+.sensor-glow {
+  fill: none;
+  stroke: #58b4ff;
+  stroke-width: 2.2;
+}
+
+.sensor-glow {
+  stroke-width: 7;
+  opacity: 0.28;
+}
+
+.sensor-cable {
+  fill: none;
+  stroke-linecap: round;
+}
+
+@keyframes sensor-assemble {
+  from {
+    transform: translateY(var(--open));
   }
 }
 
@@ -997,6 +1135,12 @@
       animation: screen-turn linear both;
       animation-timeline: --screen;
       animation-range: entry 0% cover 48%;
+    }
+
+    .sensor-part {
+      animation: sensor-assemble ease-in-out both;
+      animation-timeline: --screen;
+      animation-range: cover 22% cover 48%;
     }
 
     .screen-lift {

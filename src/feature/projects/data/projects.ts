@@ -23,6 +23,7 @@ export const projects: Array<Project> = [
         height: 1240,
       },
       background: "#cfdcd5",
+      ink: "dark",
       turn: "right",
       // The module the app flags as at risk.
       lift: { top: 52.2, left: 0, width: 100, height: 26.1 },
@@ -39,28 +40,7 @@ export const projects: Array<Project> = [
     demo: null,
   },
   {
-    screen: {
-      image: {
-        src: "/next-assets/images/projects/air-quality-sensor-drawing.png",
-        alt: "Technical drawing of the sensor enclosure with an exploded view and a parts list",
-        width: 322,
-        height: 232,
-      },
-      background: "#e2a33c",
-      turn: "right",
-      slabWidth: 58,
-      // The finished device stands in front of its drawing.
-      lift: {
-        top: -8,
-        left: -7,
-        width: 50,
-        height: 113,
-        image: {
-          src: "/next-assets/images/projects/air-quality-sensor.png",
-          alt: "The air quality sensor: an Oxocard Connect in a black enclosure with a small display and a USB cable",
-        },
-      },
-    },
+    model: { background: "#e2a33c" },
     label: "School project",
     title: "Air Quality Sensor",
     description:
@@ -73,25 +53,13 @@ export const projects: Array<Project> = [
   {
     screen: {
       image: {
-        src: "/next-assets/images/projects/portfolio-hero.png",
-        alt: "This portfolio's hero: the name, a short tagline and two buttons",
-        width: 2400,
-        height: 1500,
+        src: "/next-assets/images/projects/portfolio-home.webp",
+        alt: "This portfolio's hero: the name, a short tagline, two buttons and the blue access pass",
+        width: 2560,
+        height: 1600,
       },
       background: "#bccbea",
       turn: "left",
-      // The access pass is its own picture: the hero was captured without it.
-      lift: {
-        top: 25.73,
-        left: 60.33,
-        width: 35,
-        height: 56.93,
-        radius: "3.8%",
-        image: {
-          src: "/next-assets/images/projects/portfolio-pass.png",
-          alt: "The hero's blue access pass with role, focus, stack, status and a 2FA code",
-        },
-      },
     },
     label: "This site",
     title: "Portfolio",
@@ -110,8 +78,10 @@ export const projects: Array<Project> = [
         width: 1600,
         height: 1000,
       },
-      background: "#a5121c",
+      background: "#8f1019",
       turn: "left",
+      // The promotion at the edge: lifted, any other would cover its neighbour.
+      lift: { top: 54.3, left: 67.3, width: 32.2, height: 42, radius: "2.4%" },
     },
     label: "Professional work",
     title: "Interdiscount Platform",
