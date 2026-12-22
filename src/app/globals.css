@@ -364,6 +364,10 @@
   a little lower than the one before, which tips back and dims as the next slides over it.
   They share one height, or a taller card would be pushed out of the pile first.
 */
+.role-stack {
+  timeline-scope: --role-1, --role-2;
+}
+
 .role-card {
   transform-origin: top;
 }
@@ -382,10 +386,6 @@
 }
 
 @media (min-width: 48rem) and (min-height: 44rem) {
-  .role-stack {
-    timeline-scope: --role-1, --role-2;
-  }
-
   .role {
     position: sticky;
     top: calc(88px + var(--index) * 16px);
@@ -409,6 +409,16 @@
   }
 }
 
+/* Moves down more slowly than the page scrolls, but never far enough to show below the next card. */
+@keyframes role-fall-behind {
+  to {
+    translate: 0 min(34svh, 18rem);
+    rotate: x -14deg;
+    scale: 0.86;
+    filter: brightness(0.45);
+  }
+}
+
 @keyframes role-enter {
   from {
     transform: perspective(1000px) rotateX(-28deg) scale(0.94);
@@ -417,11 +427,29 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    @media (max-width: 47.99rem) {
+    /*
+      Cards about as tall as the screen can't stick without hiding their end. The next card's
+      marker follows this card's end, so the overlap waits until that end is well up the screen.
+    */
+    @media (max-width: 47.99rem), (max-height: 43.99rem) {
+      .role {
+        perspective: 1000px;
+      }
+
       .role-card {
         animation: role-enter ease-out both;
         animation-timeline: view();
         animation-range: entry 0% cover 35%;
+      }
+
+      .role-card-covered {
+        animation:
+          role-enter ease-out both,
+          role-fall-behind linear both;
+        animation-timeline: view(), var(--covered-by);
+        animation-range:
+          entry 0% cover 35%,
+          cover 35% cover 100%;
       }
     }
 
