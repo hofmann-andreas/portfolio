@@ -723,7 +723,7 @@
 @keyframes iso-drop {
   from {
     opacity: 0;
-    transform: translateY(-70px);
+    transform: translateY(-14px);
   }
   40% {
     opacity: 1;
