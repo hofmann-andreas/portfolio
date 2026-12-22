@@ -55,15 +55,7 @@ export function Header() {
     { label: "Stack", id: "stack" },
     { label: "Projects", id: "projects" },
     { label: "Contact", id: "contact" },
-    {
-      label: "Resume",
-      id: "resume",
-      options: {
-        href: "/next-assets/pdf/resume-hofmann-andreas.pdf",
-        isDownload: true,
-        fileName: "resume-hofmann-andreas.pdf",
-      },
-    },
+    { label: "Resume", id: "resume", href: "/resume.pdf" },
   ];
 
   return (

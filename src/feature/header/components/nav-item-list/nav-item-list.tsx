@@ -1,11 +1,9 @@
 import clsx from "clsx";
 
-import { Button } from "@/components/button/button/button";
+import { getButtonBaseClassnames, getButtonVariantClasses } from "@/components/button/utils";
 import { scrollToSection } from "@/utils/scroll-to-section/scroll-to-section";
 
 import { NavItem } from "../../types/header";
-import { downloadFile } from "../../util/download-file/download-file";
-import { isDownloadItem } from "../../util/is-download-item/is-download-item";
 
 interface NavItemListProps {
   navItems: Array<NavItem>;
@@ -31,18 +29,22 @@ export function NavItemList({
   return (
     <>
       {navItems.map((navItem) => {
-        if (isDownloadItem(navItem)) {
-          const { href, fileName } = navItem.options!;
-
+        if (navItem.href) {
+          // Not ButtonLink: next/link is for routes and would try to prefetch the file.
           return (
-            <Button
+            <a
               key={navItem.id}
-              variant="secondary"
-              className={clsx(isMobile ? "mt-4 w-full" : "ml-2 h-8! px-3! text-[13px]!")}
-              onClick={() => downloadFile({ href, fileName })}
+              href={navItem.href}
+              target="_blank"
+              rel="noopener"
+              className={clsx(
+                getButtonBaseClassnames({ isFullWidth: isMobile }),
+                getButtonVariantClasses({ variant: "secondary" }),
+                isMobile ? "mt-4" : "ml-2 h-8! px-3! text-[13px]!"
+              )}
             >
               {navItem.label}
-            </Button>
+            </a>
           );
         }
 

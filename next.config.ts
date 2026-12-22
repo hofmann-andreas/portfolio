@@ -17,6 +17,25 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        source: "/resume.pdf",
+        headers: [
+          // The short address would otherwise save as a nameless "resume.pdf".
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="resume-hofmann-andreas.pdf"',
+          },
+        ],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      {
+        source: "/next-assets/pdf/resume-hofmann-andreas.pdf",
+        destination: "/resume.pdf",
+        permanent: true,
+      },
     ];
   },
   images: {
