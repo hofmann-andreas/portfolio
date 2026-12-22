@@ -9,7 +9,12 @@ export const experiences: Array<ExperienceData> = [
     start: "2024-08",
     isCurrent: true,
     description:
-      "I build the frontends of interdiscount.ch, Supercard and the Telesales app with Next.js and TypeScript. Most of my work is around login and security: two-factor authentication and the move to OAuth2. I also led the frontend side of the SAP Commerce JDK 21 upgrade.",
+      "I build the frontends of interdiscount.ch, Supercard and the Telesales app with Next.js and TypeScript. Most of my work is around login and security.",
+    highlights: [
+      "Two-factor authentication",
+      "The move to OAuth2",
+      "Led the frontend side of the SAP Commerce JDK 21 upgrade",
+    ],
     stack: [
       "Next.js",
       "React",
@@ -33,7 +38,14 @@ export const experiences: Array<ExperienceData> = [
     start: "2020-08",
     end: "2024-07",
     description:
-      "Four years on interdiscount.ch, including the React to Next.js migration. My final project (IPA, graded 5.5) was the product comparison feature, built alone with its own tracking backend.",
+      "I rotated between frontend, backend, SAP and integration, then focused on frontend in my last year.",
+    highlights: [
+      "Frontend: React, later the migration to Next.js",
+      "Backend: SAP Commerce (formerly Hybris) with Java and Spring Boot",
+      "SAP (ABAP): selection screens, database queries, emails and Excel exports",
+      "Integration: MuleSoft",
+      "Final project (IPA), graded 5.5: the product comparison feature, built alone with its own tracking backend",
+    ],
     stack: [
       "Next.js",
       "React",
@@ -44,7 +56,8 @@ export const experiences: Array<ExperienceData> = [
       "Node.js",
       "Sequelize",
       "MySQL",
-      "Hybris",
+      "SAP Commerce",
+      "MuleSoft",
       "Spring Boot",
       "Java",
       "Git",
@@ -56,8 +69,12 @@ export const experiences: Array<ExperienceData> = [
     company: "Noser Young",
     start: "2020-08",
     end: "2021-07",
-    description:
-      "Real client projects in AngularJS, PHP, C# and React Native, the base for my later focus on web development.",
+    description: "My foundation year: learning the basics and trying out different languages.",
+    highlights: [
+      "Real client projects in AngularJS",
+      "Inter-company courses (ÜK): projects with React Native, PHP and HTML, plus operating systems and SQL",
+      "First steps in C#",
+    ],
     stack: ["AngularJS", "React Native", "JavaScript", "PHP", "C#", "MySQL", "HTML", "CSS"],
   },
 ];

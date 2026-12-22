@@ -10,6 +10,8 @@ export interface ExperienceData {
   end?: YearMonth;
   /** A short paragraph in plain words. The CV carries the detailed bullets. */
   description: string;
+  /** What came out of it, one short line each. */
+  highlights?: string[];
   stack: string[];
   companyUrl?: string;
   isCurrent?: boolean;

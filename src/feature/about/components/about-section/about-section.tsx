@@ -28,9 +28,9 @@ export function AboutSection() {
           {/* The path behind the hero: what the hero and card do not already say. */}
           <div className="mt-10 grid max-w-3xl gap-6 leading-relaxed text-muted-foreground sm:grid-cols-2">
             <p>
-              I started at Interdiscount as an apprentice in 2020 and spent four years on
-              interdiscount.ch, including its move from React to Next.js. Since 2024 I have been a
-              developer on the team.
+              I started at Interdiscount as an apprentice in 2020 and rotated through frontend,
+              backend, SAP and integration, including the move of interdiscount.ch from React to
+              Next.js. Since 2024 I have been a developer on the team.
             </p>
             <p>
               Frontend is where I am strongest. I also work with Node.js, Express, REST APIs and

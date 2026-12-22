@@ -1,4 +1,5 @@
-import { FadeIn } from "@/components/fade-in/fade-in";
+import { type CSSProperties, Fragment } from "react";
+
 import { Section } from "@/components/section/section";
 
 import { experiences } from "../../data/experiences";
@@ -18,15 +19,26 @@ export function ExperienceSection() {
       meta={`${formatYearMonth(earliest)} – present`}
       revealItems
     >
-      {/* Each entry fades in as it scrolls into view; the closing rule fades with the last one. */}
-      {experiences.map((experience, index) => (
-        <FadeIn
-          key={experience.id}
-          className={index === experiences.length - 1 ? "border-b border-border" : undefined}
-        >
-          <Experience experience={experience} />
-        </FadeIn>
-      ))}
+      <div className="role-stack">
+        {experiences.map((experience, index) => (
+          <Fragment key={experience.id}>
+            {/* A stuck card can't tell how far the next one has come, so this marks its place. */}
+            {index > 0 && (
+              <div
+                aria-hidden="true"
+                className="h-6"
+                style={{ viewTimeline: `--role-${index} block` } as CSSProperties}
+              />
+            )}
+            <div
+              className="role"
+              style={{ "--index": index, "--covered-by": `--role-${index + 1}` } as CSSProperties}
+            >
+              <Experience experience={experience} isCovered={index < experiences.length - 1} />
+            </div>
+          </Fragment>
+        ))}
+      </div>
     </Section>
   );
 }

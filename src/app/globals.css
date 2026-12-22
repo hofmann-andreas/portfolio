@@ -360,6 +360,82 @@
 }
 
 /*
+  Experience: every role is a card. With enough room they stack while scrolling: each sticks
+  a little lower than the one before, which tips back and dims as the next slides over it.
+  The last card must be about as tall as the others, or they get pushed out of the pile first.
+*/
+.role-card {
+  transform-origin: top;
+}
+
+.role-face {
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-card);
+  box-shadow: 0 -12px 32px -16px rgb(0 0 0 / 0.35);
+}
+
+.role-face-current {
+  --color-border-strong: rgb(255 255 255 / 0.24);
+  border-color: rgb(255 255 255 / 0.12);
+  background: linear-gradient(to bottom, var(--pass-top), var(--pass-bottom));
+}
+
+@media (min-width: 48rem) and (min-height: 44rem) {
+  .role-stack {
+    timeline-scope: --role-1, --role-2;
+  }
+
+  .role {
+    position: sticky;
+    top: calc(88px + var(--index) * 16px);
+  }
+
+  .role:last-child .role-card {
+    min-height: 34rem;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 44rem) {
+  .role:last-child .role-card {
+    min-height: 27.5rem;
+  }
+}
+
+@keyframes role-recede {
+  to {
+    transform: perspective(1200px) rotateX(-7deg) scale(0.95);
+    filter: brightness(0.6);
+  }
+}
+
+@keyframes role-enter {
+  from {
+    transform: perspective(1000px) rotateX(-28deg) scale(0.94);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (max-width: 47.99rem) {
+      .role-card {
+        animation: role-enter ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+
+    @media (min-width: 48rem) and (min-height: 44rem) {
+      .role-card-covered {
+        animation: role-recede linear both;
+        animation-timeline: var(--covered-by);
+        animation-range: cover 35% cover 90%;
+      }
+    }
+  }
+}
+
+/*
   Tech list: three panels in one 3D space, tinted by --panel-color. Side by side, the outer
   two turn inward like a folding screen; stacked on phones, they fold left and right in turn.
 */
