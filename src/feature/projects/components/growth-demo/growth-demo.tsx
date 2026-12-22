@@ -10,6 +10,9 @@ const RATE = { min: 0, max: 8, step: 0.5, initial: 7 };
 const total = ({ paidIn, interest }: { paidIn: number; interest: number }) => paidIn + interest;
 const HIGHEST_BALANCE = total(projectGrowth(MONTHLY.max, RATE.max)[YEARS - 1]);
 
+const intro = `after ${YEARS} years, starting with ${formatChf(START_AMOUNT)}.`;
+const overtakesIn = (year: number) => `From year ${year}, interest outweighs what you put in.`;
+
 interface SliderProps {
   label: string;
   value: number;
@@ -66,11 +69,17 @@ export function GrowthDemo() {
         <span className="block text-[28px] leading-tight font-medium tracking-[-0.02em] tabular-nums md:text-4xl">
           {formatChf(endBalance)}
         </span>
-        <span className="mt-1 block text-sm text-muted-foreground">
-          after {YEARS} years, starting with {formatChf(START_AMOUNT)}.{" "}
-          {overtakes
-            ? `From year ${overtakes.year}, interest outweighs what you put in.`
-            : "What you put in stays ahead of the interest."}
+        <span className="mt-1 grid text-sm text-muted-foreground tabular-nums *:col-start-1 *:row-start-1">
+          <span>
+            {intro}{" "}
+            {overtakes
+              ? overtakesIn(overtakes.year)
+              : "What you put in stays ahead of the interest."}
+          </span>
+          {/* Reserves the lines of the longest sentence, so the card keeps its height. */}
+          <span className="invisible" aria-hidden="true">
+            {intro} {overtakesIn(YEARS)}
+          </span>
         </span>
       </output>
 
@@ -101,7 +110,7 @@ export function GrowthDemo() {
 
       <div
         aria-hidden="true"
-        className="flex flex-wrap gap-x-6 text-xs text-muted-foreground md:text-sm"
+        className="grid gap-y-1 text-xs text-muted-foreground tabular-nums md:text-sm"
       >
         <span className="flex items-center gap-2">
           <span className="growth-paid h-2.5 w-2.5 rounded-xs" />
