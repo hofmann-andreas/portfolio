@@ -362,7 +362,7 @@
 /*
   Experience: every role is a card. With enough room they stack while scrolling: each sticks
   a little lower than the one before, which tips back and dims as the next slides over it.
-  The last card must be about as tall as the others, or they get pushed out of the pile first.
+  They share one height, or a taller card would be pushed out of the pile first.
 */
 .role-card {
   transform-origin: top;
@@ -391,14 +391,14 @@
     top: calc(88px + var(--index) * 16px);
   }
 
-  .role:last-child .role-card {
-    min-height: 34rem;
+  .role-card {
+    min-height: 33.5rem;
   }
 }
 
 @media (min-width: 64rem) and (min-height: 44rem) {
-  .role:last-child .role-card {
-    min-height: 27.5rem;
+  .role-card {
+    min-height: 29rem;
   }
 }
 

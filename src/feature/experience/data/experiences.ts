@@ -11,9 +11,11 @@ export const experiences: Array<ExperienceData> = [
     description:
       "I build the frontends of interdiscount.ch, Supercard and the Telesales app with Next.js and TypeScript. Most of my work is around login and security.",
     highlights: [
-      "Two-factor authentication",
-      "The move to OAuth2",
+      "Built two-factor authentication, from API to account pages",
+      "Moved the frontend to OAuth2, including login and logout",
       "Led the frontend side of the SAP Commerce JDK 21 upgrade",
+      "Weekly releases of three production frontends with ArgoCD",
+      "Playwright UI tests and 630+ reviewed pull requests",
     ],
     stack: [
       "Next.js",
@@ -41,9 +43,8 @@ export const experiences: Array<ExperienceData> = [
       "I rotated between frontend, backend, SAP and integration, then focused on frontend in my last year.",
     highlights: [
       "Frontend: React, later the migration to Next.js",
-      "Backend: SAP Commerce (formerly Hybris) with Java and Spring Boot",
-      "SAP (ABAP): selection screens, database queries, emails and Excel exports",
-      "Integration: MuleSoft",
+      "Backend: SAP Commerce with Java and Spring Boot, MuleSoft for integration",
+      "SAP (ABAP): selection screens, database queries and Excel exports",
       "Final project (IPA), graded 5.5: the product comparison feature, built alone with its own tracking backend",
     ],
     stack: [
@@ -72,8 +73,7 @@ export const experiences: Array<ExperienceData> = [
     description: "My foundation year: learning the basics and trying out different languages.",
     highlights: [
       "Real client projects in AngularJS",
-      "Inter-company courses (ÜK): projects with React Native, PHP and HTML, plus operating systems and SQL",
-      "First steps in C#",
+      "Inter-company courses (ÜK) with React Native, PHP and SQL",
     ],
     stack: ["AngularJS", "React Native", "JavaScript", "PHP", "C#", "MySQL", "HTML", "CSS"],
   },
