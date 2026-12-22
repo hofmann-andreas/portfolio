@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  # Also covers pnpm.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    groups:
+      # One pull request for everything small. Major versions get their own.
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint only supports versions below 6.1. Remove this once it supports 7.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]
