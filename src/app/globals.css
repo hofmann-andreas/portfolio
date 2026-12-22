@@ -359,6 +359,61 @@
   background: #b9f0d8;
 }
 
+/*
+  Tech tree: branches draw themselves from the ground up, one level after the other
+  (--level), and each label opens when its branch arrives. Positions come from
+  use-tree-scene.ts.
+*/
+.tech-branch,
+.tech-branch-lit {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.tech-label {
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 300ms var(--ease-out),
+    scale 400ms var(--ease-out),
+    color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out);
+}
+
+.tech-tree-grown .tech-branch {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 600ms ease-out calc(var(--level) * 350ms);
+}
+
+.tech-tree-grown .tech-label {
+  opacity: 1;
+  scale: 1;
+  transition-delay:
+    calc(var(--level) * 350ms + 300ms), calc(var(--level) * 350ms + 300ms), 0ms, 0ms;
+}
+
+/* A picked branch fills from the root up; a dropped one just fades. */
+.tech-branch-lit {
+  opacity: 0;
+  transition:
+    opacity 150ms var(--ease-out),
+    stroke-dashoffset 0ms 150ms;
+}
+
+.tech-tree-grown .tech-branch-on {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 260ms ease-out calc(var(--level) * 160ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-tree .tech-branch,
+  .tech-tree .tech-branch-lit,
+  .tech-tree .tech-label {
+    transition: none;
+  }
+}
+
 /* Contact form: once a message is sent, the form turns over to the pass on its back. */
 .turn-card {
   transform-style: preserve-3d;

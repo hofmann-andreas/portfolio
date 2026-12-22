@@ -1,20 +1,20 @@
 "use client";
 
 import clsx from "clsx";
-import { LayoutList, Share2 } from "lucide-react";
+import { LayoutList, Network } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 
 import { Section } from "@/components/section/section";
 
 import { techStack } from "../../data/tech-stack-data";
-import { Constellation } from "../constellation/constellation";
 import { SkillRail } from "../skill-rail/skill-rail";
+import { TechTree } from "../tech-tree/tech-tree";
 
-type View = "rail" | "constellation";
+type View = "tree" | "list";
 
 const views = [
-  { id: "rail", label: "List", icon: LayoutList },
-  { id: "constellation", label: "Graph", icon: Share2 },
+  { id: "tree", label: "Tree", icon: Network },
+  { id: "list", label: "List", icon: LayoutList },
 ] as const;
 
 function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => void }) {
@@ -33,7 +33,7 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
           )}
         >
           <ViewIcon className="h-4 w-4" strokeWidth={1.5} />
-          {label}
+          <span className="max-sm:sr-only">{label}</span>
         </button>
       ))}
     </div>
@@ -53,10 +53,10 @@ function viewClasses(isActive: boolean) {
 }
 
 export function TechStackSection() {
-  const [view, setView] = useState<View>("rail");
+  const [view, setView] = useState<View>("tree");
   const boxRef = useRef<HTMLDivElement>(null);
-  const railRef = useRef<HTMLDivElement>(null);
-  const graphRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const treeRef = useRef<HTMLDivElement>(null);
 
   // The box is height: auto except during a swap. A swap pins the current height (mid-way
   // on a quick re-toggle, so it retargets) and animates to the shown view's height, then
@@ -72,7 +72,7 @@ export function TechStackSection() {
 
   useLayoutEffect(() => {
     const box = boxRef.current;
-    const shown = (view === "rail" ? railRef : graphRef).current;
+    const shown = (view === "list" ? listRef : treeRef).current;
     if (!box || !shown || !box.style.height) return;
     // Reading offsetHeight also commits the pinned height, so the change below transitions.
     const target = shown.offsetHeight;
@@ -84,17 +84,9 @@ export function TechStackSection() {
       id="stack"
       title="Tech stack"
       meta={`${total} technologies`}
-      adornment={
-        <span className="hidden md:block">
-          <ViewToggle view={view} onChange={changeView} />
-        </span>
-      }
+      adornment={<ViewToggle view={view} onChange={changeView} />}
     >
-      {/* Mobile: always show list */}
-      <div className="md:hidden">
-        <SkillRail />
-      </div>
-      {/* Desktop: list and graph stay mounted and crossfade in place while the box resizes */}
+      {/* Both views stay mounted and crossfade in place while the box resizes. */}
       <div
         ref={boxRef}
         onTransitionEnd={(e) => {
@@ -102,17 +94,13 @@ export function TechStackSection() {
             e.currentTarget.style.height = "";
           }
         }}
-        className="relative hidden overflow-clip transition-[height] duration-200 ease-out motion-reduce:transition-none md:block"
+        className="relative overflow-clip transition-[height] duration-200 ease-out motion-reduce:transition-none"
       >
-        <div ref={railRef} inert={view !== "rail"} className={viewClasses(view === "rail")}>
-          <SkillRail />
+        <div ref={treeRef} inert={view !== "tree"} className={viewClasses(view === "tree")}>
+          <TechTree />
         </div>
-        <div
-          ref={graphRef}
-          inert={view !== "constellation"}
-          className={viewClasses(view === "constellation")}
-        >
-          <Constellation />
+        <div ref={listRef} inert={view !== "list"} className={viewClasses(view === "list")}>
+          <SkillRail />
         </div>
       </div>
     </Section>

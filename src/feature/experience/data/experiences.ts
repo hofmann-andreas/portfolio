@@ -42,6 +42,7 @@ export const experiences: Array<ExperienceData> = [
       "Tailwind CSS",
       "Express.js",
       "Node.js",
+      "Sequelize",
       "MySQL",
       "Hybris",
       "Spring Boot",

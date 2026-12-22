@@ -33,7 +33,7 @@ export const projects: Array<Project> = [
     isHighlighted: true,
     description:
       "Tracks a Swiss HF student's modules and weighted assessments, computing pass/at-risk status against the real promotion rules through a custom measuring-instrument UI.",
-    stack: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL", "Tailwind CSS"],
+    stack: ["Next.js", "React", "TypeScript", "Drizzle ORM", "PostgreSQL", "Tailwind CSS"],
     status: "Finished",
     github: null,
     demo: null,
@@ -97,7 +97,7 @@ export const projects: Array<Project> = [
     title: "Portfolio",
     description:
       "You're looking at it. Built with a focus on clean architecture, accessibility and deliberate design.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     status: "Live",
     github: GITHUB_URL,
     demo: null,
