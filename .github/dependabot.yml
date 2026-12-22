@@ -6,6 +6,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Assigned pull requests always send a notification.
+    assignees: [hofmann-andreas]
     # Broken or hijacked releases are usually pulled within days.
     cooldown:
       default-days: 7
@@ -28,6 +30,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    assignees: [hofmann-andreas]
     cooldown:
       default-days: 7
     commit-message:
