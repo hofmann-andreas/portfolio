@@ -14,8 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    # On Linux, WebKit needs 140 MB of system packages, and that download can stall for minutes.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -27,7 +26,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint
-      - run: pnpm exec playwright install chromium webkit
+      # Without --with-deps: the image already has what Chromium needs, see playwright.config.ts.
+      - run: pnpm exec playwright install chromium
       # Builds the site first, which includes the type check.
       - run: pnpm test
 
