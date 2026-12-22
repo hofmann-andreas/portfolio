@@ -6,8 +6,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    # Assigned pull requests always send a notification.
-    assignees: [hofmann-andreas]
     # Broken or hijacked releases are usually pulled within days.
     cooldown:
       default-days: 7
@@ -17,6 +15,10 @@ updates:
       # One pull request for everything small. Major versions get their own.
       minor-and-patch:
         update-types: [minor, patch]
+      # Security fixes ignore the group above and would open one pull request per package.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     ignore:
       # typescript-eslint only supports versions below 6.1. Remove this once it supports 7.
       - dependency-name: typescript
@@ -26,7 +28,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    assignees: [hofmann-andreas]
     cooldown:
       default-days: 7
     commit-message:
