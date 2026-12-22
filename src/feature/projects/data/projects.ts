@@ -4,16 +4,9 @@ import { Project } from "../types/project";
 
 export const projects: Array<Project> = [
   {
-    media: [
-      {
-        src: "/next-assets/images/projects/investment-calculator.png",
-        alt: "Investment Calculator showing CHF 10'000 plus CHF 500 a month at 7% over 30 years, with the balance chart split into contributions and interest",
-        fit: "cover",
-      },
-    ],
     label: "Personal project",
     title: "Investment Calculator",
-    isHighlighted: true,
+    isLead: true,
     description:
       "Projects what regular contributions compound into, then looks backwards to value a lump sum you never bought. Pure simulation engine, cross-checked against closed-form maths and running entirely in the browser.",
     stack: ["React", "TypeScript", "Vite", "Vitest"],
@@ -22,13 +15,18 @@ export const projects: Array<Project> = [
     demo: "https://invest.hofmannandreas.com",
   },
   {
-    media: [
-      {
+    screen: {
+      image: {
         src: "/next-assets/images/projects/grade-tracker.png",
         alt: "Grade Tracker module overview: each module's average on a 1 to 6 scale against the 4.0 pass line, with two modules flagged at risk",
-        fit: "cover",
+        width: 2160,
+        height: 1240,
       },
-    ],
+      background: "#cfdcd5",
+      turn: "right",
+      // The module the app flags as at risk.
+      lift: { top: 52.2, left: 0, width: 100, height: 26.1 },
+    },
     mediaNote: "Demo data",
     label: "Personal project",
     title: "Grade Tracker",
@@ -41,18 +39,28 @@ export const projects: Array<Project> = [
     demo: null,
   },
   {
-    media: [
-      {
-        src: "/next-assets/images/projects/air-quality-sensor.png",
-        alt: "The air quality sensor: an Oxocard Connect in a black enclosure with a small display and a USB cable",
-        fit: "contain",
-      },
-      {
+    screen: {
+      image: {
         src: "/next-assets/images/projects/air-quality-sensor-drawing.png",
         alt: "Technical drawing of the sensor enclosure with an exploded view and a parts list",
-        fit: "contain",
+        width: 322,
+        height: 232,
       },
-    ],
+      background: "#e2a33c",
+      turn: "right",
+      slabWidth: 58,
+      // The finished device stands in front of its drawing.
+      lift: {
+        top: -8,
+        left: -7,
+        width: 50,
+        height: 113,
+        image: {
+          src: "/next-assets/images/projects/air-quality-sensor.png",
+          alt: "The air quality sensor: an Oxocard Connect in a black enclosure with a small display and a USB cable",
+        },
+      },
+    },
     label: "School project",
     title: "Air Quality Sensor",
     description:
@@ -63,13 +71,28 @@ export const projects: Array<Project> = [
     demo: null,
   },
   {
-    media: [
-      {
-        src: "/next-assets/images/projects/portfolio.png",
-        alt: "This portfolio's hero: the name, a short tagline and a fact sheet with role, focus, stack and status",
-        fit: "cover",
+    screen: {
+      image: {
+        src: "/next-assets/images/projects/portfolio-hero.png",
+        alt: "This portfolio's hero: the name, a short tagline and two buttons",
+        width: 2400,
+        height: 1500,
       },
-    ],
+      background: "#bccbea",
+      turn: "left",
+      // The access pass is its own picture: the hero was captured without it.
+      lift: {
+        top: 25.73,
+        left: 60.33,
+        width: 35,
+        height: 56.93,
+        radius: "3.8%",
+        image: {
+          src: "/next-assets/images/projects/portfolio-pass.png",
+          alt: "The hero's blue access pass with role, focus, stack, status and a 2FA code",
+        },
+      },
+    },
     label: "This site",
     title: "Portfolio",
     description:
@@ -80,13 +103,16 @@ export const projects: Array<Project> = [
     demo: null,
   },
   {
-    media: [
-      {
+    screen: {
+      image: {
         src: "/next-assets/images/projects/interdiscount.png",
         alt: "The interdiscount.ch homepage with search, the category row and current promotions",
-        fit: "cover",
+        width: 1600,
+        height: 1000,
       },
-    ],
+      background: "#a5121c",
+      turn: "left",
+    },
     label: "Professional work",
     title: "Interdiscount Platform",
     isHighlighted: true,

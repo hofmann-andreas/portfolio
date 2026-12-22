@@ -3,26 +3,35 @@ import { Section } from "@/components/section/section";
 
 import { projects } from "../../data/projects";
 import { MoreProjects } from "../more-projects/more-projects";
-import { ProjectRow } from "../project-row/project-row";
+import { ProjectCard } from "../project-card/project-card";
+import { ProjectLead } from "../project-lead/project-lead";
 
 function ProjectGrid() {
+  const lead = projects.find((item) => item.isLead);
   const highlighted = projects.filter((item) => item.isHighlighted);
-  const more = projects.filter((item) => !item.isHighlighted);
+  const more = projects.filter((item) => !item.isLead && !item.isHighlighted);
 
   return (
     <div className="flex flex-col gap-8">
       {/* Each card fades in as it scrolls into view. The cards inside MoreProjects don't:
           opening the disclosure is their entrance. */}
-      {highlighted.map((item) => (
-        <FadeIn key={item.title}>
-          <ProjectRow item={item} />
+      {lead && (
+        <FadeIn>
+          <ProjectLead item={lead} />
         </FadeIn>
-      ))}
+      )}
+      <div className="grid gap-8 md:grid-cols-2">
+        {highlighted.map((item) => (
+          <FadeIn key={item.title}>
+            <ProjectCard item={item} />
+          </FadeIn>
+        ))}
+      </div>
       {more.length > 0 && (
         <MoreProjects count={more.length}>
-          <div className="flex flex-col gap-8">
+          <div className="grid gap-8 md:grid-cols-2">
             {more.map((item) => (
-              <ProjectRow key={item.title} item={item} />
+              <ProjectCard key={item.title} item={item} />
             ))}
           </div>
         </MoreProjects>

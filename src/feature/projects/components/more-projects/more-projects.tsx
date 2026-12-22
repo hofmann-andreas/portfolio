@@ -31,7 +31,8 @@ export function MoreProjects({ count, children }: MoreProjectsProps) {
           isOpen ? "grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
         )}
       >
-        <div className="min-h-0 overflow-hidden">
+        {/* clip, not hidden: hidden would make this the scroller the cards' 3D motion follows. */}
+        <div className="min-h-0 overflow-clip">
           <div className="pt-8">{children}</div>
         </div>
       </div>

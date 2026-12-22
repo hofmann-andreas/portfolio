@@ -7,7 +7,7 @@
   Three text roles: foreground (primary), muted-foreground (secondary), faint (meta).
   One accent, cobalt: `primary` is the fill for the main action, `primary-ink` the
   same hue tuned for lines and text on the page surface. In dark mode the main
-  action turns off-white, so the cobalt access pass is the only colored object.
+  action turns off-white, which leaves color to the access pass and the project stages.
 */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -252,6 +252,207 @@
 
 .pass-chip > span:nth-child(3) {
   width: 1px;
+}
+
+/*
+  Projects lead: a playable growth chart, in the calculator's own green, mint and blue.
+  Each bar is a box made of CSS faces. Its front sits at z = 0 and it extends back by
+  --depth, so no face needs to know the bar's width.
+*/
+.growth-ink {
+  --color-foreground: rgb(255 255 255 / 0.96);
+  --color-muted-foreground: rgb(255 255 255 / 0.76);
+  --color-faint: rgb(255 255 255 / 0.66);
+  --color-border-strong: rgb(255 255 255 / 0.35);
+  --color-primary-ink: #82dbb4;
+  --color-positive: #82dbb4;
+  background: #12302a;
+}
+
+.growth-slider {
+  accent-color: #82dbb4;
+  color-scheme: dark;
+}
+
+.growth-stage {
+  --depth: 28px;
+  --rise: 130px;
+  display: grid;
+  place-items: end center;
+  min-height: 196px;
+  padding-bottom: 40px;
+  perspective: 1100px;
+  view-timeline: --growth block;
+}
+
+@media (min-width: 48rem) {
+  .growth-stage {
+    --depth: 40px;
+    --rise: 190px;
+    min-height: 290px;
+    padding-bottom: 60px;
+  }
+}
+
+.growth-scene {
+  position: relative;
+  display: flex;
+  gap: 0.7%;
+  width: 84%;
+  height: var(--rise);
+  transform-style: preserve-3d;
+  transform-origin: 50% 100% calc(var(--depth) / -2);
+  transform: rotateX(-20deg) rotateY(-26deg);
+}
+
+.growth-floor {
+  position: absolute;
+  inset: auto -3% 0;
+  height: calc(var(--depth) * 2.5);
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--depth) * 0.75)) rotateX(90deg);
+  background: rgb(255 255 255 / 0.07);
+}
+
+.growth-bar,
+.growth-block {
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+}
+
+.growth-bar {
+  position: relative;
+  flex: 1;
+}
+
+.growth-block {
+  position: absolute;
+  inset: 0;
+  transition: transform 300ms var(--ease-out);
+}
+
+.growth-paid {
+  --side: #35618a;
+  background: #5b93c4;
+}
+
+.growth-interest {
+  --side: #4ba481;
+  background: #82dbb4;
+}
+
+.growth-side {
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: var(--depth);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+  background: var(--side);
+}
+
+.growth-top {
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--depth);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  background: #b9f0d8;
+}
+
+/* Project screenshots as slabs. The resting pose is the fallback without scroll timelines. */
+.screen-stage {
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  perspective: 1200px;
+  view-timeline: --screen block;
+}
+
+.screen-slab {
+  --rest: rotateX(6deg) rotateY(14deg);
+  --from: rotateX(28deg) rotateY(38deg) translateZ(-120px);
+  position: relative;
+  transform-style: preserve-3d;
+  transform: var(--rest);
+}
+
+.screen-slab-right {
+  --rest: rotateX(8deg) rotateY(-14deg);
+  --from: rotateX(28deg) rotateY(-38deg) translateZ(-120px);
+}
+
+.screen-face {
+  border-radius: 8px;
+  box-shadow: 0 32px 48px -20px rgb(0 0 0 / 0.45);
+}
+
+.screen-lift {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 20px 28px -8px rgb(0 0 0 / 0.35);
+  transform: translateZ(56px);
+}
+
+@keyframes growth-turn {
+  from {
+    transform: rotateX(-8deg) rotateY(-58deg);
+  }
+}
+
+@keyframes growth-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes screen-turn {
+  from {
+    transform: var(--from);
+  }
+}
+
+@keyframes screen-lift {
+  from {
+    transform: translateZ(0);
+    box-shadow: 0 0 0 0 rgb(0 0 0 / 0);
+  }
+}
+
+/* Scrubbed by scroll, done once the object reaches the middle of the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .growth-scene {
+      animation: growth-turn linear both;
+      animation-timeline: --growth;
+      animation-range: entry 0% cover 50%;
+    }
+
+    .growth-bar {
+      animation: growth-rise ease-out both;
+      animation-timeline: --growth;
+      animation-range: entry calc(20% + var(--i) * 1%) cover calc(30% + var(--i) * 0.6%);
+    }
+
+    .screen-slab {
+      animation: screen-turn linear both;
+      animation-timeline: --screen;
+      animation-range: entry 0% cover 48%;
+    }
+
+    .screen-lift {
+      animation: screen-lift ease-out both;
+      animation-timeline: --screen;
+      animation-range: cover 34% cover 52%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growth-block {
+    transition: none;
+  }
 }
 
 html {

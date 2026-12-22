@@ -11,7 +11,7 @@ export function ProjectLinks({ item }: { item: Project }) {
     "inline-flex h-8 items-center gap-2 rounded-md text-sm text-muted-foreground underline decoration-border-strong underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none";
 
   return (
-    <div className="mt-6 flex flex-wrap gap-x-6">
+    <div className="mt-3 flex flex-wrap gap-x-6">
       {item.demo && (
         <a href={item.demo} target="_blank" rel="noopener noreferrer" className={linkClass}>
           Open the live app
