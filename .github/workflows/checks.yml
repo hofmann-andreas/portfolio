@@ -48,8 +48,15 @@ jobs:
       - uses: dependabot/fetch-metadata@v3
         id: update
       - if: contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.update.outputs.update-type)
-        run: gh pr merge "$PR_URL" --squash --delete-branch --match-head-commit "$HEAD_SHA"
+        # Below 1.0, even a minor version may break things, so those wait for a manual merge.
+        run: |
+          if jq -e 'length > 0 and all(.[]; .newVersion | test("^[1-9]"))' <<< "$UPDATES" > /dev/null; then
+            gh pr merge "$PR_URL" --squash --delete-branch --match-head-commit "$HEAD_SHA"
+          else
+            echo "::notice::Contains a version below 1.0, please merge it yourself."
+          fi
         env:
+          UPDATES: ${{ steps.update.outputs.updated-dependencies-json }}
           GH_TOKEN: ${{ github.token }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
