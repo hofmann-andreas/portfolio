@@ -359,6 +359,47 @@
   background: #b9f0d8;
 }
 
+/* Contact form: once a message is sent, the form turns over to the pass on its back. */
+.turn-card {
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease-out);
+}
+
+.turn-card-turned,
+.turn-card-back {
+  transform: rotateY(180deg);
+}
+
+.turn-card-turned {
+  animation: card-lift 700ms ease-in-out;
+}
+
+.turn-card-front,
+.turn-card-back {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-card {
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes card-lift {
+  50% {
+    translate: 0 -20px;
+    scale: 1.04;
+  }
+}
+
+/* The form lies flat until it is a pass, then leans with the cursor like the hero's. */
+.pass-tilt.turn-tilt {
+  --pass-rest-x: 0deg;
+  --pass-rest-y: 0deg;
+  will-change: auto;
+}
+
 /* Project screenshots as slabs. The resting pose is the fallback without scroll timelines. */
 .screen-stage {
   display: grid;
@@ -492,14 +533,5 @@ html {
   [role="button"] {
     -webkit-user-select: none;
     user-select: none;
-  }
-
-  /* The theme-toggle freeze (theme-toggle.tsx) repeats this transition; keep both in sync. */
-  input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus {
-    -webkit-text-fill-color: var(--color-foreground) !important;
-    caret-color: var(--color-foreground);
-    transition: background-color 5000s ease-in-out 0s;
   }
 }

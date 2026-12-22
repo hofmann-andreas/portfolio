@@ -13,11 +13,7 @@ export function ThemeToggle() {
       // Flip every colour in one frame. Without this, elements with colour transitions tween
       // from the old palette while the rest of the page has already switched.
       const freeze = document.createElement("style");
-      freeze.textContent =
-        "*,*::before,*::after{transition:none!important}" +
-        // Keep the autofill background hold from globals.css running (keep both values in sync),
-        // or it gets cancelled and the browser's autofill tint shows through.
-        "input:-webkit-autofill{transition:background-color 5000s ease-in-out 0s!important}";
+      freeze.textContent = "*,*::before,*::after{transition:none!important}";
       document.head.appendChild(freeze);
 
       // Toggle only the theme class: <html> also carries the font variables.

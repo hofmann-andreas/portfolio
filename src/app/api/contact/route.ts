@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 import { CONTACT_EMAIL } from "@/config/site";
+import { isMistypedEmail } from "@/feature/contact/util/email-domains";
 import {
   EMAIL_PATTERN,
   MESSAGE_LENGTH,
@@ -32,6 +33,7 @@ function parseFields(body: Record<string, unknown>): ContactFields | null {
     name.length <= NAME_LENGTH.max &&
     NAME_PATTERN.test(name) &&
     EMAIL_PATTERN.test(email) &&
+    !isMistypedEmail(email) &&
     message.length >= MESSAGE_LENGTH.min &&
     message.length <= MESSAGE_LENGTH.max;
 
@@ -73,9 +75,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  // Honeypot: the "website" field is hidden from people, so only bots fill it in.
+  // Honeypot: the "subject" field is hidden from people, so only bots fill it in.
   // Answer as if it worked so they don't learn to skip it.
-  if (asText(body.website)) {
+  if (asText(body.subject)) {
     return NextResponse.json({ ok: true });
   }
 

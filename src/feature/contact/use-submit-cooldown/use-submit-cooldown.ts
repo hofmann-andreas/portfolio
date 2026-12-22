@@ -44,7 +44,7 @@ function startCooldown() {
 const getServerSnapshot = () => 0;
 
 /**
- * A 60-second cooldown after sending the contact form that survives reloads.
+ * A 60-second cooldown after a sent contact message that survives reloads.
  * `cooldownRemaining` is the number of seconds left, 0 when sending is allowed.
  */
 export const useSubmitCooldown = () => {

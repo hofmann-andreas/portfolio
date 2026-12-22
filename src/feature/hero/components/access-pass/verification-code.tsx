@@ -1,7 +1,8 @@
 "use client";
 
-import clsx from "clsx";
 import { Fragment, useState } from "react";
+
+import { RollingDigit } from "@/components/pass/rolling-digit";
 
 /**
  * Six digits per step from a small integer hash. Step 0 is the same on server and
@@ -13,33 +14,6 @@ function codeFor(step: number) {
   x = Math.imul(x ^ (x >>> 15), 0x735a2d97);
   x ^= x >>> 15;
   return String((x >>> 0) % 1_000_000).padStart(6, "0");
-}
-
-/** One digit that rolls up to its new value. Digits that did not change stay put. */
-function Digit({ value, index }: { value: string; index: number }) {
-  const [shown, setShown] = useState(value);
-  const [previous, setPrevious] = useState(value);
-
-  // Adjusting state while rendering when the prop changes, as the React docs describe.
-  if (value !== shown) {
-    setPrevious(shown);
-    setShown(value);
-  }
-
-  const rolling = previous !== shown;
-
-  return (
-    <span className="inline-block h-[1.25em] overflow-hidden">
-      <span
-        key={shown}
-        className={clsx("flex flex-col", rolling && "animate-digit-roll")}
-        style={rolling ? { animationDelay: `${index * 40}ms` } : undefined}
-      >
-        {rolling && <span>{previous}</span>}
-        <span>{shown}</span>
-      </span>
-    </span>
-  );
 }
 
 /**
@@ -61,7 +35,7 @@ export function VerificationCode() {
         {code.split("").map((digit, index) => (
           <Fragment key={index}>
             {index === 3 && <span className="w-4" />}
-            <Digit value={digit} index={index} />
+            <RollingDigit value={digit} delay={index * 40} />
           </Fragment>
         ))}
       </p>
