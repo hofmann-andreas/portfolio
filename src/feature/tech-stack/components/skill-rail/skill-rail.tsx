@@ -2,6 +2,7 @@ import { type CSSProperties, useRef } from "react";
 
 import { SecurityPrint } from "@/components/pass/security-print";
 import { usePassTilt } from "@/components/pass/use-pass-tilt";
+import { PlayOnView } from "@/components/play-on-view/play-on-view";
 
 import { techStack } from "../../data/tech-stack-data";
 
@@ -23,7 +24,7 @@ export function SkillRail({ isShown }: { isShown: boolean }) {
     <div ref={stageRef} className="skill-stage pt-6 pb-14">
       <div ref={panelsRef} className="skill-panels grid gap-6 md:grid-cols-3 md:gap-5">
         {techStack.map(({ category, series, technologies }) => (
-          <div
+          <PlayOnView
             key={category}
             style={{ "--panel-color": `var(--color-series-${series})` } as CSSProperties}
             className="skill-panel relative"
@@ -49,7 +50,7 @@ export function SkillRail({ isShown }: { isShown: boolean }) {
                 ))}
               </ul>
             </div>
-          </div>
+          </PlayOnView>
         ))}
       </div>
     </div>

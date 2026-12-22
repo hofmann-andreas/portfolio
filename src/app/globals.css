@@ -1063,9 +1063,11 @@
   box-shadow: 0 32px 48px -20px rgb(0 0 0 / 0.45);
 }
 
-/* The empty place a lifted part leaves behind. */
+/* The empty place a lifted part leaves behind. In front of the picture: at the same depth, the
+   two surfaces would flicker. */
 .screen-slot {
   position: absolute;
+  transform: translateZ(1px);
   background: #e6e8ea;
   box-shadow: inset 0 3px 10px rgb(0 0 0 / 0.16);
 }
@@ -1128,7 +1130,7 @@
 
 @keyframes screen-lift {
   from {
-    transform: translateZ(0);
+    transform: translateZ(2px);
     box-shadow: 0 0 0 0 rgb(0 0 0 / 0);
   }
 }
@@ -1211,5 +1213,45 @@ html {
   [role="button"] {
     -webkit-user-select: none;
     user-select: none;
+  }
+}
+
+/*
+  Touch screens: iOS redraws scroll-linked motion slower than it scrolls, so large tilted
+  surfaces shake under a resting finger. There they turn on arrival, turn back when they
+  leave again at the bottom (PlayOnView), and hold still in between.
+*/
+@media (hover: none) and (pointer: coarse) {
+  .fade-in,
+  .screen-slab,
+  .screen-lift,
+  .skill-panel {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-view="waiting"] .screen-slab,
+    .skill-panel[data-view="waiting"] {
+      transform: var(--from);
+    }
+
+    [data-view="waiting"] .screen-lift {
+      transform: translateZ(2px);
+      box-shadow: 0 0 0 0 rgb(0 0 0 / 0);
+      transition:
+        transform 300ms var(--ease-out),
+        box-shadow 300ms var(--ease-out);
+    }
+
+    [data-view] .screen-slab,
+    .skill-panel[data-view] {
+      transition: transform 900ms var(--ease-out);
+    }
+
+    [data-view="playing"] .screen-lift {
+      transition:
+        transform 500ms var(--ease-out) 600ms,
+        box-shadow 500ms var(--ease-out) 600ms;
+    }
   }
 }

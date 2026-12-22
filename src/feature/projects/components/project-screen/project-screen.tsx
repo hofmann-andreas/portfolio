@@ -1,6 +1,8 @@
 import clsx from "clsx";
 import Image from "next/image";
 
+import { PlayOnView } from "@/components/play-on-view/play-on-view";
+
 import { ProjectScreenStage } from "../../types/project";
 
 const CARD_SIZES = "(min-width: 1152px) 400px, (min-width: 768px) 40vw, 75vw";
@@ -26,7 +28,7 @@ export function ProjectScreen({ screen, note, isLarge, className }: ProjectScree
   };
 
   return (
-    <div
+    <PlayOnView
       className={clsx(
         "screen-stage relative",
         isLarge ? "aspect-3/2 sm:aspect-16/9 lg:aspect-auto lg:min-h-120" : "aspect-16/9",
@@ -70,6 +72,6 @@ export function ProjectScreen({ screen, note, isLarge, className }: ProjectScree
           {note}
         </span>
       )}
-    </div>
+    </PlayOnView>
   );
 }
