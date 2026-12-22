@@ -197,6 +197,34 @@
   }
 }
 
+.pass-stage {
+  /* Smaller on phones, so the corners stay on screen while it turns. */
+  --lie-scale: 0.42;
+  view-timeline: --pass block;
+}
+
+@media (min-width: 40rem) {
+  .pass-stage {
+    --lie-scale: 0.66;
+  }
+}
+
+@keyframes pass-lie-down {
+  to {
+    transform: translateY(34%) rotateX(58deg) rotateZ(42deg) scale(var(--lie-scale));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pass-lay {
+      animation: pass-lie-down ease-in-out both;
+      animation-timeline: --pass;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
 /*
   Supersampling for 1x screens (access-pass.tsx sets the class and --pass-h). The
   browser draws a tilted layer as a bitmap and resamples it, which turns 1x text

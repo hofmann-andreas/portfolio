@@ -54,6 +54,9 @@ function useSupersample(
  * transforms live in globals.css. All content sits on one plane just above the
  * face, so its edges stay aligned at any angle.
  *
+ * Scrolling on lays it down at the angle of the About section's plates, so it reads as
+ * the top of that stack.
+ *
  * Touch screens and reduced motion get the resting pose with no tracking.
  */
 export function AccessPass() {
@@ -70,29 +73,31 @@ export function AccessPass() {
       <div
         ref={stageRef}
         className={clsx(
-          "mx-auto w-full max-w-105 perspective-distant",
+          "pass-stage mx-auto w-full max-w-105 perspective-distant",
           supersample && "pass-supersample"
         )}
       >
         <div ref={turnRef} className="pass-turn animate-pass-turn transform-3d">
-          <div ref={tiltRef} className="pass-tilt relative transform-3d">
-            <div aria-hidden="true" className="pass-face absolute inset-0 rounded-2xl">
-              <SecurityPrint />
-              <div className="pass-light absolute -inset-1/2" />
-            </div>
-
-            <div className="pass-ink relative transform-[translateZ(12px)] p-6">
-              <div className="flex items-center justify-between">
-                <Chip />
-                <span className="font-mono text-xs text-faint">hofmannandreas.com</span>
+          <div className="pass-lay transform-3d">
+            <div ref={tiltRef} className="pass-tilt relative transform-3d">
+              <div aria-hidden="true" className="pass-face absolute inset-0 rounded-2xl">
+                <SecurityPrint />
+                <div className="pass-light absolute -inset-1/2" />
               </div>
 
-              <div className="mt-6">
-                <FactSheet />
-              </div>
+              <div className="pass-ink relative transform-[translateZ(12px)] p-6">
+                <div className="flex items-center justify-between">
+                  <Chip />
+                  <span className="font-mono text-xs text-faint">hofmannandreas.com</span>
+                </div>
 
-              <div className="mt-6 border-t border-border pt-5">
-                <VerificationCode />
+                <div className="mt-6">
+                  <FactSheet />
+                </div>
+
+                <div className="mt-6 border-t border-border pt-5">
+                  <VerificationCode />
+                </div>
               </div>
             </div>
           </div>
