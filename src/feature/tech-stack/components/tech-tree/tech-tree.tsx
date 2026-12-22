@@ -15,7 +15,7 @@ const nodeByLabel = new Map(treeNodes.map((node) => [node.label, node]));
  * The stack as a 3D tree of what builds on what. It grows from the ground when it scrolls
  * into view; picking a technology lights its branch from the root up.
  */
-export function TechTree() {
+export function TechTree({ isShown }: { isShown: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(INITIAL_LABEL);
   const [isGrown, setIsGrown] = useState(false);
@@ -23,7 +23,8 @@ export function TechTree() {
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage) return;
+    // Hidden behind the list it would grow unseen.
+    if (!stage || !isShown) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -34,7 +35,7 @@ export function TechTree() {
     );
     observer.observe(stage);
     return () => observer.disconnect();
-  }, []);
+  }, [isShown]);
 
   const lit = new Set([selected, ...foundationsOf(selected)]);
 

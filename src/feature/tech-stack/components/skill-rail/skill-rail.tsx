@@ -1,40 +1,57 @@
-import clsx from "clsx";
+import { type CSSProperties, useRef } from "react";
 
-import { seriesClasses, techStack } from "../../data/tech-stack-data";
+import { SecurityPrint } from "@/components/pass/security-print";
+import { usePassTilt } from "@/components/pass/use-pass-tilt";
 
-export function SkillRail() {
+import { techStack } from "../../data/tech-stack-data";
+
+const ICONS_URL = "/next-assets/icons/tech.svg";
+
+/** "Next.js" is the symbol "nextjs" in the icon file, "Tailwind CSS" is "tailwind-css". */
+const iconId = (label: string) => label.toLowerCase().replaceAll(".", "").replaceAll(" ", "-");
+
+/**
+ * The list as three panels made like the pass: fine print, a light that follows the cursor,
+ * and the same lean toward it. Each one is tinted in its category's colour.
+ */
+export function SkillRail({ isShown }: { isShown: boolean }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const panelsRef = useRef<HTMLDivElement>(null);
+  usePassTilt(stageRef, panelsRef, isShown);
+
   return (
-    <div className="border-b border-border">
-      {techStack.map(({ category, series, technologies }) => {
-        const tone = seriesClasses[series];
-        return (
+    <div ref={stageRef} className="skill-stage pt-6 pb-14">
+      <div ref={panelsRef} className="skill-panels grid gap-6 md:grid-cols-3 md:gap-5">
+        {techStack.map(({ category, series, technologies }) => (
           <div
             key={category}
-            className="grid gap-4 border-t border-border py-8 md:grid-cols-12 md:gap-8"
+            style={{ "--panel-color": `var(--color-series-${series})` } as CSSProperties}
+            className="skill-panel relative"
           >
-            <div className="flex items-baseline justify-between gap-4 md:col-span-3 md:flex-col md:justify-start md:gap-1">
-              <h3 className="flex items-center gap-2 text-lg leading-7 font-medium text-foreground">
-                <span className={clsx("h-2 w-2 rounded-full", tone.dot)} aria-hidden="true" />
-                {category}
-              </h3>
-              <p className="font-mono text-xs text-faint tabular-nums md:pl-4">
-                {technologies.length} technologies
-              </p>
+            <div aria-hidden="true" className="skill-panel-back absolute inset-0 rounded-2xl" />
+            <div aria-hidden="true" className="skill-panel-face absolute inset-0 rounded-2xl">
+              <SecurityPrint className="skill-panel-print h-3/5" />
+              <div className="skill-panel-light absolute -inset-1/4" />
             </div>
-
-            <ul className="flex flex-wrap gap-2 md:col-span-9">
-              {technologies.map((tech) => (
-                <li
-                  key={tech}
-                  className="inline-flex h-8 items-center rounded-md border border-border bg-card px-3 text-sm text-muted-foreground"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
+            <div className="relative p-6 lg:p-8">
+              <h3 className="text-sm text-(--panel-color)">{category}</h3>
+              <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2.5 md:grid-cols-1">
+                {technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="flex items-center gap-2.5 text-base leading-8 font-medium tracking-[-0.01em] whitespace-nowrap md:gap-3 lg:text-lg"
+                  >
+                    <svg aria-hidden="true" className="h-5 w-5 shrink-0 fill-(--panel-color)">
+                      <use href={`${ICONS_URL}#${iconId(tech)}`} />
+                    </svg>
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }

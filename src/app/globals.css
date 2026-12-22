@@ -360,6 +360,104 @@
 }
 
 /*
+  Tech list: three panels in one 3D space, tinted by --panel-color. Side by side, the outer
+  two turn inward like a folding screen; stacked on phones, they fold left and right in turn.
+*/
+/* Stacked panels don't share a 3D space, or one's shadow would cut through the next. */
+.skill-panels {
+  perspective: 1400px;
+}
+
+.skill-panel {
+  --turn: rotateX(4deg) rotateY(9deg);
+  --from: rotateX(24deg) rotateY(38deg) translateZ(-80px);
+  transform-style: preserve-3d;
+  transform: var(--turn);
+}
+
+.skill-panel:nth-child(even) {
+  --turn: rotateX(4deg) rotateY(-9deg);
+  --from: rotateX(24deg) rotateY(-38deg) translateZ(-80px);
+}
+
+.skill-panel-face {
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--panel-color) 32%, var(--color-card));
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--panel-color) 13%, var(--color-card)),
+    color-mix(in oklab, var(--panel-color) 5%, var(--color-card))
+  );
+  box-shadow: 0 28px 40px -24px rgb(0 0 0 / 0.45);
+}
+
+/* The panel's thickness: a darker plate just behind the face. */
+.skill-panel-back {
+  background: color-mix(in oklab, var(--panel-color) 30%, var(--color-app));
+  transform: translateZ(-14px);
+}
+
+.skill-panel-print {
+  color: color-mix(in oklab, var(--panel-color) 26%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 60%);
+}
+
+.skill-panel-light {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--panel-color) 16%, transparent),
+    transparent
+  );
+  transform: translate(calc(var(--pass-x, 0) * 30%), calc(-25% + var(--pass-y, 0) * 30%));
+}
+
+@media (min-width: 48rem) {
+  .skill-stage {
+    perspective: 1400px;
+  }
+
+  .skill-panels {
+    perspective: none;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--pass-y, 0) * -5deg)) rotateY(calc(var(--pass-x, 0) * 7deg));
+  }
+
+  .skill-panel,
+  .skill-panel:nth-child(even) {
+    --turn: rotateY(0deg);
+    --from: translateZ(-160px);
+  }
+
+  .skill-panel:first-child {
+    --turn: rotateY(13deg);
+    --from: rotateY(52deg);
+    transform-origin: right;
+  }
+
+  .skill-panel:last-child {
+    --turn: rotateY(-13deg);
+    --from: rotateY(-52deg);
+    transform-origin: left;
+  }
+}
+
+@keyframes skill-turn {
+  from {
+    transform: var(--from);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .skill-panel {
+      animation: skill-turn ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+
+/*
   Tech tree: branches draw themselves from the ground up, one level after the other
   (--level), and each label opens when its branch arrives. Positions come from
   use-tree-scene.ts.
