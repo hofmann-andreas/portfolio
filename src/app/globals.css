@@ -360,6 +360,238 @@
 }
 
 /*
+  About: the layers of the job. No perspective, so every plate keeps the same shape and its
+  corner stays exactly on the line to its name. One plate at a time is lit like the pass:
+  scrolling moves the light down (--lit), and pointing at a layer takes it over (--hover).
+*/
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --quiet {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.layer-stack {
+  --side: 132px;
+  --row: 72px;
+  /* A square turned by 45 degrees is as wide as its diagonal, and half as tall when laid flat. */
+  --plate-width: calc(var(--side) * 1.4142);
+  padding-block: calc((var(--plate-width) / 2 - var(--row)) / 2 + 12px);
+  view-timeline: --layers block;
+}
+
+.layer {
+  --light: max(var(--hover), var(--lit) * (1 - var(--quiet)));
+  --light-share: calc(var(--light) * 100%);
+  position: relative;
+  z-index: calc(4 - var(--index));
+  display: grid;
+  grid-template-columns: var(--plate-width) 1fr;
+  align-items: center;
+  height: var(--row);
+  transition:
+    --hover 250ms ease-out,
+    --quiet 250ms ease-out;
+}
+
+/* Without scroll animations, the light simply stays on top. */
+.layer:first-child {
+  --lit: 1;
+}
+
+@media (hover: hover) {
+  .layer:hover {
+    --hover: 1;
+  }
+
+  .layer-stack:has(.layer:hover) .layer {
+    --quiet: 1;
+  }
+}
+
+.layer-slot {
+  display: grid;
+  place-items: center;
+}
+
+.layer-plate {
+  --side-color: #c3c9d4;
+  --edge: color-mix(in srgb, #0c1f5c var(--light-share), var(--side-color));
+  position: relative;
+  flex: none;
+  width: var(--side);
+  height: var(--side);
+  margin: calc((var(--row) - var(--side)) / 2) 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  background: var(--color-card);
+  color: color-mix(in srgb, rgb(255 255 255 / 0.95) var(--light-share), var(--color-faint));
+  /* Straight down on screen is diagonal on the turned plate. */
+  box-shadow:
+    1px 1px var(--edge),
+    2px 2px var(--edge),
+    3px 3px var(--edge),
+    4px 4px var(--edge),
+    5px 5px var(--edge),
+    6px 6px var(--edge),
+    28px 28px 36px rgb(0 0 0 / 0.22);
+  transform: rotateX(60deg) rotateZ(45deg);
+  translate: 0 calc(var(--light) * -10px);
+}
+
+.layer-plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--pass-top), var(--pass-bottom));
+  opacity: var(--light);
+}
+
+.dark .layer-plate {
+  --side-color: #343a48;
+  background: linear-gradient(135deg, #232834, var(--color-raised));
+}
+
+.layer-name {
+  color: color-mix(
+    in srgb,
+    var(--color-foreground) var(--light-share),
+    var(--color-muted-foreground)
+  );
+}
+
+.layer-label {
+  position: relative;
+  padding-left: 36px;
+}
+
+.layer-label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 22px;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+@media (min-width: 40rem) {
+  .layer-stack {
+    --side: 200px;
+    --row: 100px;
+  }
+
+  .layer-label {
+    padding-left: 64px;
+  }
+
+  .layer-label::before {
+    width: 46px;
+  }
+}
+
+@keyframes layer-spread {
+  from {
+    translate: 0 calc((1.5 - var(--index)) * var(--row) * 0.84);
+  }
+}
+
+@keyframes layer-turn {
+  from {
+    transform: rotateX(60deg) rotateZ(15deg);
+  }
+}
+
+@keyframes layer-name {
+  from,
+  55% {
+    opacity: 0;
+  }
+}
+
+@keyframes layer-light-leaves {
+  from {
+    --lit: 1;
+  }
+  to {
+    --lit: 0;
+  }
+}
+
+@keyframes layer-light-passes {
+  from,
+  to {
+    --lit: 0;
+  }
+  28%,
+  72% {
+    --lit: 1;
+  }
+}
+
+@keyframes layer-light-stays {
+  from {
+    --lit: 0;
+  }
+  to {
+    --lit: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .layer,
+    .layer-plate,
+    .layer-label {
+      animation: layer-spread ease-out both;
+      animation-timeline: --layers;
+      animation-range: entry 40% cover 42%;
+    }
+
+    .layer {
+      animation-name: layer-spread, layer-light-passes;
+      animation-timing-function: ease-out, linear;
+      animation-range:
+        entry 40% cover 42%,
+        cover calc(34% + var(--index) * 10%) cover calc(48% + var(--index) * 10%);
+    }
+
+    .layer:first-child {
+      animation-name: layer-spread, layer-light-leaves;
+      animation-range:
+        entry 40% cover 42%,
+        cover 44% cover 48%;
+    }
+
+    .layer:last-child {
+      animation-name: layer-spread, layer-light-stays;
+      animation-range:
+        entry 40% cover 42%,
+        cover 64% cover 68%;
+    }
+
+    .layer-plate {
+      animation-name: layer-turn;
+    }
+
+    .layer-label {
+      animation-name: layer-name;
+    }
+  }
+}
+
+/*
   Experience: every role is a card. With enough room they stack while scrolling: each sticks
   a little lower than the one before, which tips back and dims as the next slides over it.
   They share one height, or a taller card would be pushed out of the pile first.
