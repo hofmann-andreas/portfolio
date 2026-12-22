@@ -13,9 +13,9 @@ export const experiences: Array<ExperienceData> = [
     highlights: [
       "Built two-factor authentication, from API to account pages",
       "Moved the frontend to OAuth2, including login and logout",
-      "Led the frontend side of the SAP Commerce JDK 21 upgrade",
+      "Led the frontend side of a major SAP Commerce upgrade",
       "Weekly releases of three production frontends with ArgoCD",
-      "Playwright UI tests and 630+ reviewed pull requests",
+      "Playwright UI tests and 390+ reviewed pull requests",
     ],
     stack: [
       "Next.js",
