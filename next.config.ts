@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Stops `next dev` from writing an AGENTS.md into the repo when an AI agent runs it.
+  // Both stop `next dev` from writing an AGENTS.md into the repo when an AI agent runs it.
   agentRules: false,
+  experimental: { agentUpgrade: false },
   // Lets a phone on the home network open the dev server. Without it, scripts are blocked there.
   allowedDevOrigins: ["192.168.*.*"],
   async headers() {
