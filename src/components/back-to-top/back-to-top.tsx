@@ -57,7 +57,7 @@ export function BackToTop() {
         onClick={scrollToTop}
         inert={!visible}
         aria-label="Back to top"
-        className={`group fixed right-6 bottom-6 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition-[opacity,translate,scale,background-color] duration-[300ms,300ms,150ms,150ms] ease-out hover:bg-raised focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none active:bg-raised motion-safe:active:scale-[0.95] motion-reduce:translate-y-0 md:right-8 md:bottom-8 ${
+        className={`group fixed right-8 bottom-8 z-50 hidden h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition-[opacity,translate,scale,background-color] duration-[300ms,300ms,150ms,150ms] ease-out hover:bg-raised focus-visible:ring-2 focus-visible:ring-primary-ink focus-visible:outline-none active:bg-raised motion-safe:active:scale-[0.95] motion-reduce:translate-y-0 md:flex ${
           visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
